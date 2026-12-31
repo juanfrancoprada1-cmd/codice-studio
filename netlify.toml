@@ -1,0 +1,3 @@
+[build]
+  command = "test -s index.html"
+  publish = "."
