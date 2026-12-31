@@ -507,7 +507,7 @@
   <header>
     <div class="container nav-inner">
       <a href="#inicio" class="brand" data-go-home="true">
-        <img class="brand-mark" data-img-key="logo" src="" alt="Isotipo Códice Studio" />
+        <img class="brand-mark" data-img-key="logo" src="assets/logo.webp" alt="Isotipo Códice Studio" />
         <span>Códice Studio</span>
       </a>
       <nav class="nav-links" aria-label="Navegación">
@@ -558,7 +558,7 @@
           </div>
           <aside class="hero-brand-panel">
             <div class="hbp-top">
-              <img class="hbp-logo" data-img-key="logo" src="" alt="Isotipo Códice Studio" />
+              <img class="hbp-logo" data-img-key="logo" src="assets/logo.webp" alt="Isotipo Códice Studio" />
               <div>
                 <div class="hbp-name">Códice Studio</div>
                 <div class="hbp-sub" data-i18n="hbpSub">Herramientas digitales independientes</div>
@@ -621,9 +621,9 @@
           <div class="bundle-card">
             <span class="bundle-save-badge" data-i18n="bunBadge">Bundle 3 en 1</span>
             <div class="bundle-thumbs">
-              <img data-img-key="libro" src="" alt="Finanzas desde Cero" />
-              <img data-img-key="plantilla" src="" alt="Control Total" />
-              <img data-img-key="cuaderno" src="" alt="Reto 30 Días" />
+              <img data-img-key="libro" src="assets/libro.webp" alt="Finanzas desde Cero" />
+              <img data-img-key="plantilla" src="assets/plantilla.webp" alt="Control Total" />
+              <img data-img-key="cuaderno" src="assets/cuaderno.webp" alt="Reto 30 Días" />
             </div>
             <div class="bundle-price-old" id="bundleOldPrice">$109.000 COP</div>
             <div class="bundle-price-now" id="bundleNowPrice">$69.000 COP</div>
@@ -738,7 +738,7 @@
       <div class="footer-grid">
         <div class="footer-col">
           <a href="#inicio" class="brand" data-go-home="true">
-            <img class="brand-mark" data-img-key="logo" src="" alt="Isotipo Códice Studio" />
+            <img class="brand-mark" data-img-key="logo" src="assets/logo.webp" alt="Isotipo Códice Studio" />
             <span>Códice Studio</span>
           </a>
           <p class="footer-tagline" data-i18n="ftTag">Proyecto independiente de productos digitales con diseño editorial minimalista. Creado en Colombia.</p>
@@ -1374,79 +1374,8 @@
       msgs.scrollTop = msgs.scrollHeight;
     }
 
-    // Navegación subpáginas en preview_mode
-    function openSubpageView(pageId) {
-      const pg = SUBPAGES[pageId];
-      if (!pg) return;
-      const styleText = document.querySelector("style").textContent;
-      const fullHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${pg.title} — Códice Studio</title><style>${styleText}</style></head><body><header><div class="container nav-inner"><a href="#" onclick="window.close();return false;" class="brand"><img class="brand-mark" src="${IMG_MAP.logo}" /><span>Códice Studio</span></a><button type="button" class="back-link" style="margin-bottom:0;" onclick="window.close();">✕ Cerrar</button></div></header><main style="padding:56px 0 80px;"><div class="container"><div class="legal-shell"><div class="legal-header"><span class="eyebrow">${pg.eyebrow}</span><h1>${pg.title}</h1></div><div class="legal-body">${pg.body}</div></div></div></main>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-client.js"></script>
-  <script>
-    (async function syncFromSupabase() {
-      if (!window.CodiceDB) return;
-      const store = await window.CodiceDB.loadStore();
-      if (!store) return;
-      if (store.products && store.products.length) {
-        store.products.forEach((row) => {
-          if (row.id === "bundle") {
-            CFG.bundle.prices = { COP: row.price_cop, USD: Number(row.price_usd), MXN: row.price_mxn, EUR: Number(row.price_eur) };
-            CFG.checkoutLinks.bundle = row.checkout_url || CFG.checkoutLinks.bundle;
-          } else {
-            const p = CFG.products.find((x) => x.id === row.id);
-            if (p) {
-              p.version = row.version || p.version;
-              p.salesCount = row.sales_count || 0;
-              p.prices = { COP: row.price_cop, USD: Number(row.price_usd), MXN: row.price_mxn, EUR: Number(row.price_eur) };
-              p.es.title = row.title_es; p.en.title = row.title_en;
-              p.es.shortDesc = row.short_desc_es; p.en.shortDesc = row.short_desc_en;
-              if (row.checkout_url) CFG.checkoutLinks[row.id] = row.checkout_url;
-            }
-          }
-        });
-      }
-      if (store.promo) {
-        CFG.promo = {
-          enabled: !!store.promo.enabled,
-          percent: store.promo.percent || 0,
-          labelEs: store.promo.label_es || "",
-          labelEn: store.promo.label_en || "",
-          startDate: store.promo.start_date || "",
-          endDate: store.promo.end_date || ""
-        };
-      }
-      if (store.reviews && store.reviews.length) {
-        state.reviews = store.reviews.map((r) => ({
-          id: r.id, name: r.author_name, productId: r.product_id,
-          rating: r.rating, comment: r.comment,
-          date: new Date(r.created_at).toLocaleDateString("es-CO", { year: "numeric", month: "short", day: "numeric" })
-        }));
-      }
-      applyI18n();
-    })();
-
-    const cartEmailEl = document.getElementById("cartEmailInput");
-    if (cartEmailEl) {
-      cartEmailEl.addEventListener("change", () => {
-        const email = cartEmailEl.value.trim();
-        if (email && state.cart.length && window.CodiceDB) {
-          window.CodiceDB.syncAbandonedCart({ email, lang: state.lang, items: state.cart });
-        }
-      });
-    }
-  </script>
-</body></html>`;
-      try {
-        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const w = window.open(url, "_blank");
-        if (w) { setTimeout(() => URL.revokeObjectURL(url), 15000); return; }
-        URL.revokeObjectURL(url);
-      } catch (_) {}
-      document.getElementById("homeView").classList.add("hidden");
-      document.getElementById("pageView").classList.add("active");
-      document.getElementById("pageContent").innerHTML = `<div class="legal-header"><span class="eyebrow">${pg.eyebrow}</span><h1>${pg.title}</h1></div><div class="legal-body">${pg.body}</div>`;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    // Subpáginas en sitio real usan enlaces directos <a href="...html">
+    function openSubpageView(pageId) { window.open(pageId + '.html', '_blank', 'noopener'); }
 
     // Listeners
     document.getElementById("langSelect").addEventListener("change", (e) => { state.lang = e.target.value; savePrefs(); applyI18n(); });
