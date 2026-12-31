@@ -4,8 +4,10 @@
 // (Settings -> API Keys). NUNCA pongas la Secret key aquí.
 // =========================================================================
 window.CODICE_SUPABASE_CONFIG = {
-  SUPABASE_URL: "https://TU-REFERENCIA.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_TU_CLAVE_AQUI"
+  SUPABASE_URL: "https://nutmmdtpssotdzbdwydd.supabase.co
+",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_XzQIOzSOf4chROxoMnbZEw_dcFRQ-AM
+"
 };
 
 let _sb = null;
