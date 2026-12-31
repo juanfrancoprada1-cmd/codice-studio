@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Códice Studio — Productos Digitales</title>
+  <meta name="description" content="Códice Studio: ebooks, plantillas automáticas y cuadernos imprimibles con diseño editorial suizo. Pago único y descarga inmediata." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Códice Studio — Productos Digitales con Diseño Editorial" />
+  <meta property="og:description" content="Ordena tus finanzas y tu rutina con herramientas claras, sin suscripciones y con actualizaciones gratuitas." />
+  <meta property="og:image" content="assets/plantilla.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Códice Studio","url":"https://codicestudio.netlify.app","description":"Estudio independiente de productos digitales con estética editorial suiza."}
+  </script>
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --paper: #F8F6F3;
+      --beige: #EAE3D9;
+      --sand: #CBBDAE;
+      --walnut: #7A563C;
+      --espresso: #261B14;
+      --muted: #6E5E53;
+      --ok: #3B5B44;
+      --ok-bg: #EEF4F0;
+      --err: #8A3A2E;
+      --max-w: 1180px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--espresso);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    code { background: var(--beige); padding: 1px 5px; font-size: 0.9em; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Promo Banner */
+    .promo-banner {
+      background: var(--walnut);
+      color: var(--white);
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 9px 16px;
+      display: none;
+    }
+    .promo-banner.show { display: block; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 14px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 14.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .brand-mark { width: 28px; height: 28px; border-radius: 2px; object-fit: cover; }
+    nav.nav-links {
+      display: flex; align-items: center; gap: 22px;
+      font-size: 13.5px; font-weight: 500; color: var(--muted);
+    }
+    nav.nav-links a:hover { color: var(--espresso); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-select {
+      border: 1px solid var(--sand);
+      background: var(--paper);
+      color: var(--espresso);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 8px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .icon-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--sand); background: var(--white); color: var(--espresso);
+      font-size: 12px; font-weight: 600; padding: 7px 10px;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--espresso); background: var(--paper); }
+    .cart-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--espresso); background: var(--espresso); color: var(--white);
+      font-size: 12px; font-weight: 600; padding: 7px 13px; white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .cart-btn:hover { background: var(--walnut); border-color: var(--walnut); }
+    .badge-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 17px; height: 17px; padding: 0 4px;
+      background: var(--beige); color: var(--espresso);
+      font-size: 10.5px; font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--espresso); color: var(--white); border: 1px solid var(--espresso);
+      padding: 13px 22px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em;
+      transition: all 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--walnut); border-color: var(--walnut); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--white); color: var(--espresso); border: 1px solid var(--espresso);
+      padding: 13px 22px; font-size: 13.5px; font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover { background: var(--beige); }
+    .btn-sm {
+      padding: 9px 11px; font-size: 12px; font-weight: 600; text-align: center;
+      border: 1px solid var(--espresso); transition: all 0.15s ease;
+    }
+    .btn-sm-dark { background: var(--espresso); color: var(--white); }
+    .btn-sm-dark:hover { background: var(--walnut); border-color: var(--walnut); }
+    .btn-sm-light { background: var(--white); color: var(--espresso); }
+    .btn-sm-light:hover { background: var(--beige); }
+    .btn-sm-soft { background: var(--beige); color: var(--espresso); border-color: var(--sand); }
+    .btn-sm-soft:hover { background: var(--sand); }
+
+    /* Hero Editorial */
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--walnut);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 54px); line-height: 1.06;
+      letter-spacing: -0.025em; font-weight: 700; margin: 0 0 20px; color: var(--espresso);
+    }
+    .hero { padding: 84px 0 88px; border-bottom: 1px solid var(--sand); background: var(--white); }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+    .hero-desc { font-size: 16.5px; color: var(--muted); max-width: 520px; margin: 0 0 28px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-meta-bar {
+      display: flex; flex-wrap: wrap; gap: 22px; border-top: 1px solid var(--sand);
+      padding-top: 18px; font-size: 11.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); font-weight: 600;
+    }
+    .hero-brand-panel { background: var(--paper); border: 1px solid var(--sand); padding: 34px 30px; }
+    .hbp-top {
+      display: flex; align-items: center; gap: 16px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--sand); margin-bottom: 20px;
+    }
+    .hbp-logo { width: 54px; height: 54px; object-fit: cover; border-radius: 2px; border: 1px solid var(--sand); }
+    .hbp-name { font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .hbp-sub { font-size: 12px; color: var(--walnut); margin-top: 2px; }
+    .hbp-list { list-style: none; margin: 0; padding: 0; }
+    .hbp-list li {
+      display: grid; grid-template-columns: 32px 1fr; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--beige); align-items: baseline;
+    }
+    .hbp-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .hbp-num { font-size: 11px; font-weight: 700; color: var(--walnut); }
+    .hbp-text strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .hbp-text span { font-size: 12.5px; color: var(--muted); }
+
+    /* Bands */
+    section.band { padding: 72px 0; }
+    section.band-paper { background: var(--paper); border-top: 1px solid var(--beige); border-bottom: 1px solid var(--beige); }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 18px; padding-bottom: 16px; margin-bottom: 34px;
+      border-bottom: 2px solid var(--espresso);
+    }
+    .section-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.02em; margin: 2px 0 0; }
+
+    /* Manifesto */
+    .manifesto-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+    .manifesto-quote { font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
+    .manifesto-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; border-top: 1px solid var(--sand); padding-top: 22px; margin-top: 28px; }
+    .pillar h3 { font-size: 15px; margin: 0 0 6px; }
+    .pillar p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+    /* Filters & Products */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill {
+      border: 1px solid var(--sand); background: var(--white); color: var(--espresso);
+      font-size: 12px; font-weight: 600; padding: 7px 13px; transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--espresso); }
+    .filter-pill.active { background: var(--espresso); color: var(--white); border-color: var(--espresso); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .product-card {
+      display: flex; flex-direction: column; background: var(--white);
+      border: 1px solid var(--sand); transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .product-card:hover { border-color: var(--espresso); transform: translateY(-2px); }
+    .product-media {
+      aspect-ratio: 4 / 3; background: var(--paper); overflow: hidden;
+      border-bottom: 1px solid var(--beige); display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; }
+    .product-media.contain-book img { object-fit: contain; padding: 8px; background: #F4EFE9; }
+    .format-tag {
+      position: absolute; top: 10px; left: 10px; background: var(--espresso); color: var(--white);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px;
+    }
+    .media-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+    .fab-mini {
+      width: 32px; height: 32px; border: 1px solid var(--sand); background: rgba(255,255,255,0.94);
+      color: var(--espresso); font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .fab-mini:hover { border-color: var(--espresso); background: var(--white); }
+    .fab-mini.saved { background: var(--walnut); border-color: var(--walnut); color: var(--white); }
+    .product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .product-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--walnut); margin-bottom: 4px; }
+    .product-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .product-meta-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--muted); margin-bottom: 10px;
+    }
+    .rating-chip { color: var(--walnut); font-weight: 600; }
+    .sales-chip { background: var(--paper); border: 1px solid var(--beige); padding: 1px 6px; font-size: 11px; }
+    .product-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; flex: 1; }
+    .product-price-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 12px 0; border-top: 1px solid var(--beige); margin-bottom: 12px; gap: 8px;
+    }
+    .price-main { font-size: 20px; font-weight: 700; color: var(--espresso); }
+    .price-strike { font-size: 12.5px; color: var(--muted); text-decoration: line-through; margin-right: 6px; font-weight: 500; }
+    .price-note { font-size: 11px; color: var(--muted); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card-actions .btn-buy-full { grid-column: span 2; }
+
+    /* Bundle */
+    .bundle-section { background: var(--espresso); color: var(--white); padding: 72px 0; }
+    .bundle-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+    .bundle-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sand); margin-bottom: 12px; display: inline-block; }
+    .bundle-section h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; margin: 0 0 14px; color: var(--white); }
+    .bundle-desc { color: var(--beige); font-size: 15.5px; margin: 0 0 22px; }
+    .bundle-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(203,189,174,0.25); }
+    .bundle-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid rgba(203,189,174,0.25); font-size: 14px;
+    }
+    .bundle-list .b-val { color: var(--sand); font-size: 12.5px; text-decoration: line-through; }
+    .bundle-card { background: var(--white); color: var(--espresso); padding: 30px; border: 1px solid var(--sand); }
+    .bundle-save-badge {
+      display: inline-block; background: var(--walnut); color: var(--white);
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; margin-bottom: 14px;
+    }
+    .bundle-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+    .bundle-thumbs img { aspect-ratio: 4/3; width: 100%; object-fit: cover; border: 1px solid var(--beige); }
+    .bundle-price-old { font-size: 14.5px; color: var(--muted); text-decoration: line-through; }
+    .bundle-price-now { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 6px; }
+    .bundle-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 20px; }
+    .bundle-card .btn-primary, .bundle-card .btn-secondary { width: 100%; margin-bottom: 8px; }
+
+    /* Trust / Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step-card { border-top: 2px solid var(--espresso); padding-top: 18px; }
+    .step-num { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--walnut); margin-bottom: 8px; }
+    .step-card h3 { font-size: 17.5px; margin: 0 0 8px; }
+    .step-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--sand);
+    }
+    .trust-item strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+
+    /* Reviews */
+    .reviews-summary { display: grid; grid-template-columns: 260px 1fr; gap: 30px; margin-bottom: 30px; align-items: start; }
+    .reviews-score-card, .review-form-card { background: var(--paper); border: 1px solid var(--sand); padding: 24px; }
+    .score-num { font-size: 40px; font-weight: 800; line-height: 1; }
+    .score-stars { font-size: 18px; letter-spacing: 2px; color: var(--walnut); margin: 8px 0 4px; }
+    .score-meta { font-size: 12.5px; color: var(--muted); }
+    .review-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field-group label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%; border: 1px solid var(--sand); background: var(--white);
+      color: var(--espresso); font-family: inherit; font-size: 13.5px; padding: 9px 11px;
+    }
+    .field-group input:focus, .field-group select:focus, .field-group textarea:focus { outline: none; border-color: var(--espresso); }
+    .field-group textarea { min-height: 86px; resize: vertical; }
+    .star-picker { display: inline-flex; gap: 5px; }
+    .star-pick-btn { border: 1px solid var(--sand); background: var(--white); color: var(--sand); font-size: 17px; width: 34px; height: 34px; }
+    .star-pick-btn.active { color: var(--walnut); border-color: var(--walnut); background: #FAF5F0; }
+    .reviews-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .review-card { border: 1px solid var(--sand); background: var(--white); padding: 18px; display: flex; flex-direction: column; gap: 9px; }
+    .review-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .review-stars { color: var(--walnut); font-size: 14px; letter-spacing: 1px; }
+    .verified-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; background: var(--beige); border: 1px solid var(--sand); }
+    .review-text { font-size: 13.5px; margin: 0; }
+    .review-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--beige); padding-top: 9px; margin-top: auto; gap: 8px; }
+    .reviews-empty { grid-column: 1/-1; border: 1px dashed var(--sand); background: var(--paper); padding: 28px; text-align: center; color: var(--muted); font-size: 13.5px; }
+
+    /* FAQ */
+    .faq-list { border-top: 1px solid var(--sand); }
+    .faq-item { border-bottom: 1px solid var(--sand); }
+    .faq-q {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      text-align: left; background: transparent; border: none; padding: 18px 0;
+      font-size: 15.5px; font-weight: 600; color: var(--espresso); gap: 14px;
+    }
+    .faq-icon { font-size: 20px; color: var(--walnut); transition: transform 0.2s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 0 18px; font-size: 14px; color: var(--muted); max-width: 740px; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Legal & Subpages */
+    #pageView { display: none; padding: 56px 0 88px; min-height: 65vh; background: var(--white); }
+    #pageView.active { display: block; }
+    #homeView.hidden { display: none; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--sand); background: var(--paper); color: var(--espresso);
+      font-size: 12.5px; font-weight: 600; padding: 8px 14px; margin-bottom: 32px;
+    }
+    .back-link:hover { border-color: var(--espresso); background: var(--beige); }
+    .legal-shell { max-width: 820px; }
+    .legal-header { border-bottom: 2px solid var(--espresso); padding-bottom: 18px; margin-bottom: 28px; }
+    .legal-header h1 { font-size: clamp(28px, 4vw, 40px); margin: 4px 0 8px; }
+    .legal-updated { font-size: 12px; color: var(--muted); }
+    .legal-body h2 { font-size: 18px; margin: 28px 0 10px; padding-top: 16px; border-top: 1px solid var(--beige); }
+    .legal-body h2:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+    .legal-body p, .legal-body li { font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+    .legal-callout {
+      background: var(--paper); border: 1px solid var(--sand); border-left: 3px solid var(--walnut);
+      padding: 16px 20px; margin: 20px 0; font-size: 14px; color: var(--espresso);
+    }
+    .legal-callout strong { display: block; margin-bottom: 4px; }
+    .license-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .license-box { border: 1px solid var(--sand); padding: 18px; background: var(--paper); }
+    .license-box h3 { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px; }
+    .license-box ul { margin: 0; padding-left: 18px; }
+    .license-box li { font-size: 13.5px; margin-bottom: 6px; }
+    .info-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+    .info-table th, .info-table td { border: 1px solid var(--sand); padding: 10px 12px; text-align: left; }
+    .info-table th { background: var(--paper); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-card { background: var(--paper); border: 1px solid var(--sand); padding: 22px; display: grid; gap: 14px; margin: 16px 0 24px; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--beige); }
+    .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--walnut); }
+    .contact-val { font-size: 15px; font-weight: 600; color: var(--espresso); }
+    .page-nav-bottom { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--sand); }
+    .page-pill { border: 1px solid var(--sand); background: var(--white); color: var(--espresso); font-size: 12px; font-weight: 600; padding: 7px 12px; }
+    .page-pill:hover { border-color: var(--espresso); background: var(--beige); }
+    .page-pill.active { background: var(--espresso); color: var(--white); border-color: var(--espresso); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--sand); padding: 52px 0 30px; background: var(--paper); font-size: 13px; color: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--sand); }
+    .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--espresso); margin: 0 0 12px; }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .footer-col a, .footer-col button {
+      background: transparent; border: none; padding: 0; font-size: 13px; color: var(--muted); text-align: left;
+    }
+    .footer-col a:hover, .footer-col button:hover { color: var(--espresso); text-decoration: underline; }
+    .footer-tagline { margin: 12px 0 0; max-width: 290px; font-size: 13px; line-height: 1.5; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; font-size: 12px; }
+
+    /* Drawers & Modal */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(38,27,20,0.48);
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(410px, 100vw); height: 100vh;
+      background: var(--white); border-left: 1px solid var(--sand); z-index: 70;
+      display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.24s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--sand); }
+    .drawer-head h3 { margin: 0; font-size: 16px; }
+    .icon-close { border: 1px solid var(--sand); background: var(--paper); color: var(--espresso); width: 32px; height: 32px; font-size: 18px; line-height: 1; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .cart-empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 13.5px; }
+    .cart-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--beige); align-items: center; }
+    .cart-row img { width: 58px; height: 44px; object-fit: cover; border: 1px solid var(--beige); flex-shrink: 0; }
+    .cart-row-info { flex: 1; min-width: 0; }
+    .cart-row-title { font-size: 13px; font-weight: 600; }
+    .cart-row-price { font-size: 12.5px; color: var(--walnut); font-weight: 600; }
+    .btn-remove { border: none; background: transparent; color: var(--muted); font-size: 12px; text-decoration: underline; padding: 0; }
+    .drawer-foot { border-top: 1px solid var(--sand); padding: 16px 20px; background: var(--paper); }
+    .promo-input-row { display: flex; gap: 6px; margin-bottom: 12px; }
+    .promo-input-row input { flex: 1; border: 1px solid var(--sand); background: var(--white); padding: 8px 10px; font-size: 12.5px; font-family: inherit; }
+    .subtotal-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .subtotal-row strong { font-size: 20px; }
+    .bundle-upsell { background: var(--beige); padding: 9px 11px; font-size: 12px; margin-bottom: 10px; border-left: 3px solid var(--walnut); }
+
+    .modal-wrap {
+      position: fixed; inset: 0; z-index: 80; display: none;
+      align-items: center; justify-content: center; padding: 20px; background: rgba(38,27,20,0.55);
+    }
+    .modal-wrap.open { display: flex; }
+    .modal-box { background: var(--white); border: 1px solid var(--sand); width: min(800px, 100%); max-height: 90vh; overflow-y: auto; }
+    .modal-inner { display: grid; grid-template-columns: 0.9fr 1.1fr; }
+    .modal-media { background: var(--paper); display: flex; align-items: center; justify-content: center; padding: 18px; border-right: 1px solid var(--beige); }
+    .modal-media img { max-height: 360px; width: 100%; object-fit: contain; }
+    .modal-content { padding: 24px; position: relative; }
+    .modal-close-abs { position: absolute; top: 14px; right: 14px; }
+    .modal-content h3 { font-size: 22px; margin: 4px 0 8px; padding-right: 34px; }
+    .modal-content ul { padding-left: 18px; margin: 10px 0 14px; font-size: 13px; color: var(--muted); }
+    .modal-content li { margin-bottom: 4px; }
+    .modal-recs { border-top: 1px solid var(--sand); padding: 18px 24px; background: var(--paper); }
+    .modal-recs h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--walnut); margin: 0 0 10px; }
+    .rec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .rec-card {
+      display: flex; align-items: center; gap: 10px; border: 1px solid var(--sand);
+      background: var(--white); padding: 8px; cursor: pointer; text-align: left;
+    }
+    .rec-card:hover { border-color: var(--espresso); }
+    .rec-card img { width: 48px; height: 38px; object-fit: cover; flex-shrink: 0; }
+    .rec-card strong { display: block; font-size: 12.5px; color: var(--espresso); }
+    .rec-card span { font-size: 11.5px; color: var(--walnut); font-weight: 600; }
+
+    /* Chatbot flotante */
+    .bot-fab {
+      position: fixed; bottom: 22px; right: 22px; z-index: 55;
+      background: var(--espresso); color: var(--white); border: 1px solid var(--espresso);
+      padding: 11px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 24px rgba(38,27,20,0.22);
+    }
+    .bot-fab:hover { background: var(--walnut); border-color: var(--walnut); }
+    .bot-panel {
+      position: fixed; bottom: 76px; right: 22px; z-index: 56;
+      width: min(360px, calc(100vw - 32px)); height: 460px;
+      background: var(--white); border: 1px solid var(--espresso);
+      display: none; flex-direction: column;
+      box-shadow: 0 12px 36px rgba(38,27,20,0.24);
+    }
+    .bot-panel.open { display: flex; }
+    .bot-head {
+      background: var(--espresso); color: var(--white); padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .bot-head strong { font-size: 13px; letter-spacing: 0.04em; }
+    .bot-head span { display: block; font-size: 11px; color: var(--beige); }
+    .bot-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--paper); }
+    .bot-msg { max-width: 86%; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; }
+    .bot-msg.bot { background: var(--white); border: 1px solid var(--sand); align-self: flex-start; color: var(--espresso); }
+    .bot-msg.user { background: var(--espresso); color: var(--white); align-self: flex-end; }
+    .bot-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 10px; border-top: 1px solid var(--beige); background: var(--white); }
+    .bot-chip { border: 1px solid var(--sand); background: var(--paper); font-size: 11px; padding: 4px 8px; color: var(--espresso); }
+    .bot-chip:hover { border-color: var(--espresso); }
+    .bot-input-row { display: flex; border-top: 1px solid var(--sand); }
+    .bot-input-row input { flex: 1; border: none; padding: 10px 12px; font-size: 12.5px; font-family: inherit; }
+    .bot-input-row input:focus { outline: none; }
+    .bot-input-row button { border: none; border-left: 1px solid var(--sand); background: var(--espresso); color: var(--white); padding: 0 14px; font-size: 12px; font-weight: 600; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--espresso); color: var(--white); padding: 10px 18px;
+      font-size: 13px; font-weight: 500; z-index: 95; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Admin */
+    .admin-shell { max-width: 980px; margin: 0 auto; padding: 40px 24px 80px; }
+    .admin-card { background: var(--paper); border: 1px solid var(--sand); padding: 22px; margin-bottom: 22px; }
+    .admin-card h2 { font-size: 17px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--sand); }
+    .admin-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .bundle-grid, .manifesto-grid, .modal-inner, .reviews-summary { grid-template-columns: 1fr; }
+      .products-grid, .steps-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-strip, .admin-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .manifesto-pillars, .license-grid, .reviews-list { grid-template-columns: 1fr; }
+      .modal-media { border-right: none; border-bottom: 1px solid var(--beige); }
+    }
+    @media (max-width: 640px) {
+      nav.nav-links { display: none; }
+      .products-grid, .steps-grid, .footer-grid, .rec-grid, .review-grid-2, .admin-grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 56px; }
+      .nav-actions { gap: 5px; }
+      .bot-fab span.bot-label { display: none; }
+    }
+</style>
+</head>
+<body>
+  <div class="promo-banner" id="promoBanner"></div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" data-go-home="true">
+        <img class="brand-mark" data-img-key="logo" src="" alt="Isotipo Códice Studio" />
+        <span>Códice Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="#manifiesto" data-anchor="manifiesto" data-i18n="navFocus">Enfoque</a>
+        <a href="#catalogo" data-anchor="catalogo" data-i18n="navCatalog">Catálogo</a>
+        <a href="#bundle" data-anchor="bundle" data-i18n="navBundle">Bundle</a>
+        <a href="#resenas" data-anchor="resenas" data-i18n="navReviews">Reseñas</a>
+        <a href="#faq" data-anchor="faq" data-i18n="navFaq">Preguntas</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="langSelect" class="nav-select" aria-label="Idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+        <select id="currSelect" class="nav-select" aria-label="Moneda">
+          <option value="COP">COP</option>
+          <option value="USD">USD</option>
+          <option value="MXN">MXN</option>
+          <option value="EUR">EUR</option>
+        </select>
+        <a href="biblioteca.html" class="icon-btn" title="Mi Biblioteca">Biblioteca</a>
+        <button type="button" class="icon-btn" id="openWishBtn" title="Guardados">♡ <span id="wishCount">0</span></button>
+        <button type="button" class="cart-btn" id="openCartBtn">
+          <span data-i18n="bag">Bolsa</span>
+          <span class="badge-num" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div id="homeView">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow" data-i18n="heroEyebrow">Códice Studio · Estudio Editorial Digital</span>
+            <h1 data-i18n="heroTitle">Claridad, método y diseño para tu vida cotidiana.</h1>
+            <p class="hero-desc" data-i18n="heroDesc">Creamos sistemas digitales sobrios y prácticos para que organices tu tiempo, tus metas y tus finanzas sin ruido, sin suscripciones y con estética editorial atemporal.</p>
+            <div class="hero-ctas">
+              <a href="#catalogo" class="btn-primary" data-i18n="heroCta1">Explorar catálogo</a>
+              <a href="#manifiesto" class="btn-secondary" data-i18n="heroCta2">Nuestro enfoque</a>
+            </div>
+            <div class="hero-meta-bar">
+              <span data-i18n="heroMeta1">Diseño editorial suizo</span>
+              <span data-i18n="heroMeta2">Pago único</span>
+              <span data-i18n="heroMeta3">Actualizaciones gratis</span>
+            </div>
+          </div>
+          <aside class="hero-brand-panel">
+            <div class="hbp-top">
+              <img class="hbp-logo" data-img-key="logo" src="" alt="Isotipo Códice Studio" />
+              <div>
+                <div class="hbp-name">Códice Studio</div>
+                <div class="hbp-sub" data-i18n="hbpSub">Herramientas digitales independientes</div>
+              </div>
+            </div>
+            <ul class="hbp-list">
+              <li><span class="hbp-num">01</span><div class="hbp-text"><strong data-i18n="p1t">Sistemas sin ruido</strong><span data-i18n="p1d">Cada recurso elimina lo innecesario y se enfoca en lo que puedes aplicar hoy.</span></div></li>
+              <li><span class="hbp-num">02</span><div class="hbp-text"><strong data-i18n="p2t">Estética editorial</strong><span data-i18n="p2d">Tipografía clara, jerarquía precisa y formatos pensados para pantalla o papel.</span></div></li>
+              <li><span class="hbp-num">03</span><div class="hbp-text"><strong data-i18n="p3t">Actualizaciones incluidas</strong><span data-i18n="p3d">Si lanzamos una nueva versión del producto que compraste, la recibes sin costo extra.</span></div></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="manifiesto" class="band">
+        <div class="container">
+          <div class="manifesto-grid">
+            <div>
+              <span class="eyebrow" style="margin-bottom:8px;" data-i18n="manEyebrow">Enfoque editorial</span>
+              <p class="manifesto-quote" data-i18n="manQuote">«Un buen sistema no complica tu rutina: te devuelve calma y espacio mental.»</p>
+            </div>
+            <div>
+              <p style="font-size:15px;color:var(--muted);margin:0;" data-i18n="manBody">Códice Studio nace como un proyecto independiente desde Colombia con una idea simple: diseñar herramientas digitales tan claras y duraderas como un buen libro impreso. Empezamos con nuestra colección de finanzas personales para que tomes decisiones con orden desde el primer día.</p>
+              <div class="manifesto-pillars">
+                <div class="pillar"><h3 data-i18n="pil1t">Práctico</h3><p data-i18n="pil1d">Listo para usarse en minutos, no para acumular polvo digital.</p></div>
+                <div class="pillar"><h3 data-i18n="pil2t">Transparente</h3><p data-i18n="pil2d">Sin reseñas inventadas, sin suscripciones ocultas ni urgencia falsa.</p></div>
+                <div class="pillar"><h3 data-i18n="pil3t">Directo</h3><p data-i18n="pil3d">Pago seguro vía Hotmart o Gumroad y descarga inmediata.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogo" class="band band-paper">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;" data-i18n="catEyebrow">Catálogo</span>
+              <h2 data-i18n="catTitle">Colección 01 · Finanzas personales</h2>
+            </div>
+            <div class="filter-bar">
+              <button type="button" class="filter-pill active" data-filter="todos" data-i18n="fAll">Todos</button>
+              <button type="button" class="filter-pill" data-filter="ebook" data-i18n="fEbook">Ebooks</button>
+              <button type="button" class="filter-pill" data-filter="plantilla" data-i18n="fTemplate">Plantillas</button>
+              <button type="button" class="filter-pill" data-filter="imprimible" data-i18n="fPrint">Imprimibles</button>
+            </div>
+          </div>
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </section>
+
+      <section id="bundle" class="bundle-section">
+        <div class="container bundle-grid">
+          <div>
+            <span class="bundle-eyebrow" data-i18n="bunEyebrow">Mejor relación valor · Ahorra 37%</span>
+            <h2 data-i18n="bunTitle">Sistema Completo: Finanzas desde 0</h2>
+            <p class="bundle-desc" data-i18n="bunDesc">Llévate las 3 herramientas juntas para pasar de la teoría a la acción el mismo día: aprende el método, controla tus números en automático y ejecuta el reto en papel.</p>
+            <ul class="bundle-list" id="bundleIncludes"></ul>
+          </div>
+          <div class="bundle-card">
+            <span class="bundle-save-badge" data-i18n="bunBadge">Bundle 3 en 1</span>
+            <div class="bundle-thumbs">
+              <img data-img-key="libro" src="" alt="Finanzas desde Cero" />
+              <img data-img-key="plantilla" src="" alt="Control Total" />
+              <img data-img-key="cuaderno" src="" alt="Reto 30 Días" />
+            </div>
+            <div class="bundle-price-old" id="bundleOldPrice">$109.000 COP</div>
+            <div class="bundle-price-now" id="bundleNowPrice">$69.000 COP</div>
+            <div class="bundle-sub" data-i18n="bunSub">Pago único · Incluye los 3 archivos + futuras actualizaciones</div>
+            <button type="button" class="btn-primary" id="buyBundleBtn" data-i18n="bunBuy">Comprar Bundle Completo</button>
+            <button type="button" class="btn-secondary" id="addBundleBtn" data-i18n="bunAdd">Agregar Bundle a la bolsa</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;" data-i18n="procEyebrow">Proceso</span>
+              <h2 data-i18n="procTitle">Cómo recibes tus archivos</h2>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card"><div class="step-num">01 / CHECKOUT</div><h3 data-i18n="s1t">Pago seguro</h3><p data-i18n="s1d">Completa tu compra en Hotmart o Gumroad con tarjetas, débito o medios locales según tu país.</p></div>
+            <div class="step-card"><div class="step-num">02 / DESCARGA</div><h3 data-i18n="s2t">Entrega automática</h3><p data-i18n="s2d">En segundos llega a tu correo el enlace directo para descargar tus archivos sin esperar.</p></div>
+            <div class="step-card"><div class="step-num">03 / VERSIONES</div><h3 data-i18n="s3t">Tuyo y actualizado</h3><p data-i18n="s3d">Sin mensualidades. Si publicamos una nueva versión del producto, la recibes gratis.</p></div>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><strong data-i18n="tr1t">Checkout protegido</strong><span data-i18n="tr1d">Procesado por Hotmart / Gumroad</span></div>
+            <div class="trust-item"><strong data-i18n="tr2t">Sin suscripción</strong><span data-i18n="tr2d">Un único pago de por vida</span></div>
+            <div class="trust-item"><strong data-i18n="tr3t">Actualizaciones gratis</strong><span data-i18n="tr3d">Incluido en tu licencia</span></div>
+            <div class="trust-item"><strong data-i18n="tr4t">Soporte directo</strong><span data-i18n="tr4d">Atención real por correo</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resenas" class="band band-paper">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;" data-i18n="revEyebrow">Comunidad</span>
+              <h2 data-i18n="revTitle">Reseñas de compradores</h2>
+            </div>
+            <div class="filter-bar">
+              <button type="button" class="filter-pill rev-filter active" data-rev-filter="todos" data-i18n="fAll">Todos</button>
+              <button type="button" class="filter-pill rev-filter" data-rev-filter="libro">Ebook</button>
+              <button type="button" class="filter-pill rev-filter" data-rev-filter="plantilla">Excel/Sheets</button>
+              <button type="button" class="filter-pill rev-filter" data-rev-filter="cuaderno">30 Días</button>
+              <button type="button" class="filter-pill rev-filter" data-rev-filter="bundle">Bundle</button>
+            </div>
+          </div>
+          <div class="reviews-summary">
+            <div class="reviews-score-card">
+              <div class="score-num" id="avgScore">—</div>
+              <div class="score-stars" id="avgStars">☆☆☆☆☆</div>
+              <div class="score-meta" id="totalReviewsText">0 reseñas verificadas</div>
+              <button type="button" class="btn-secondary" style="width:100%;margin-top:16px;" id="toggleReviewFormBtn" data-i18n="writeRev">Escribir una reseña</button>
+            </div>
+            <div class="review-form-card" id="reviewFormWrap" style="display:none;">
+              <h3 style="margin:0 0 4px;" data-i18n="revFormTitle">Comparte tu experiencia</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;" data-i18n="revFormNote">Exclusivo para compradores con código de recibo de Hotmart o Gumroad.</p>
+              <form id="reviewForm">
+                <div class="review-grid-2">
+                  <div class="field-group"><label for="revName" data-i18n="lblName">Nombre o alias</label><input type="text" id="revName" maxlength="48" required /></div>
+                  <div class="field-group"><label for="revProduct" data-i18n="lblProduct">Producto</label>
+                    <select id="revProduct"><option value="libro">Finanzas desde Cero</option><option value="plantilla">Control Total</option><option value="cuaderno">Reto 30 Días</option><option value="bundle">Bundle 3 en 1</option></select>
+                  </div>
+                </div>
+                <div class="review-grid-2">
+                  <div class="field-group"><label for="revOrderCode" data-i18n="lblCode">Código de compra</label><input type="text" id="revOrderCode" minlength="6" maxlength="40" placeholder="HP123456" required /></div>
+                  <div class="field-group"><label data-i18n="lblRating">Calificación</label>
+                    <div class="star-picker">
+                      <button type="button" class="star-pick-btn active" data-star="1">★</button>
+                      <button type="button" class="star-pick-btn active" data-star="2">★</button>
+                      <button type="button" class="star-pick-btn active" data-star="3">★</button>
+                      <button type="button" class="star-pick-btn active" data-star="4">★</button>
+                      <button type="button" class="star-pick-btn active" data-star="5">★</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-group"><label for="revComment" data-i18n="lblComment">Tu reseña</label><textarea id="revComment" minlength="12" maxlength="500" required></textarea></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn-primary" data-i18n="pubRev">Publicar reseña</button>
+                  <button type="button" class="btn-secondary" id="cancelReviewBtn" data-i18n="cancel">Cancelar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </section>
+
+      <section id="faq" class="band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;" data-i18n="faqEyebrow">Ayuda</span>
+              <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
+            </div>
+          </div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="pageView" aria-live="polite">
+      <div class="container">
+        <button type="button" class="back-link" id="backHomeBtn">← Volver al inicio</button>
+        <div class="legal-shell" id="pageContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#inicio" class="brand" data-go-home="true">
+            <img class="brand-mark" data-img-key="logo" src="" alt="Isotipo Códice Studio" />
+            <span>Códice Studio</span>
+          </a>
+          <p class="footer-tagline" data-i18n="ftTag">Proyecto independiente de productos digitales con diseño editorial minimalista. Creado en Colombia.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ftColShop">Tienda</h4>
+          <ul>
+            <li><a href="#inicio" data-go-home="true" data-i18n="ftHome">Inicio</a></li>
+            <li><a href="#catalogo" data-anchor="catalogo" data-i18n="navCatalog">Catálogo</a></li>
+            <li><a href="#bundle" data-anchor="bundle" data-i18n="navBundle">Bundle</a></li>
+            <li><a href="#resenas" data-anchor="resenas" data-i18n="navReviews">Reseñas</a></li>
+            <li><a href="#faq" data-anchor="faq" data-i18n="navFaq">Preguntas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ftColStudio">Estudio</h4>
+          <ul>
+            <li><a href="sobre-nosotros.html" target="_blank" rel="noopener" data-i18n="ftAbout">Sobre nosotros</a></li>
+            <li><a href="contacto.html" target="_blank" rel="noopener" data-i18n="ftContact">Contacto y soporte</a></li>
+            <li><a href="admin.html" target="_blank" rel="noopener">Admin local</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ftColLegal">Legal</h4>
+          <ul>
+            <li><a href="licencia.html" target="_blank" rel="noopener" data-i18n="ftLicense">Licencia de uso</a></li>
+            <li><a href="devoluciones.html" target="_blank" rel="noopener" data-i18n="ftRefund">Política de devoluciones</a></li>
+            <li><a href="terminos.html" target="_blank" rel="noopener" data-i18n="ftTerms">Términos y condiciones</a></li>
+            <li><a href="privacidad.html" target="_blank" rel="noopener" data-i18n="ftPrivacy">Política de privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Códice Studio. Todos los derechos reservados.</span>
+        <span data-i18n="ftPay">Descargas digitales · Pago único vía Hotmart / Gumroad</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrito Drawer -->
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Bolsa de compras">
+    <div class="drawer-head">
+      <h3 data-i18n="bagTitle">Tu bolsa</h3>
+      <button type="button" class="icon-close" id="closeCartBtn">×</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot">
+      <div id="upsellSlot"></div>
+      <div class="promo-input-row">
+        <input type="text" id="promoCodeInput" placeholder="¿Tienes un código?" />
+        <button type="button" class="btn-sm btn-sm-soft" id="applyCodeBtn" data-i18n="apply">Aplicar</button>
+      </div>
+      <div id="promoAppliedSlot" style="font-size:12px;color:var(--ok);margin-bottom:8px;"></div>
+      <div style="margin-bottom:10px;">
+        <input type="email" id="cartEmailInput" placeholder="Tu correo para guardar tu bolsa (opcional)" style="width:100%;border:1px solid var(--sand);background:var(--white);padding:7px 9px;font-size:12px;font-family:inherit;" />
+      </div>
+      <div class="subtotal-row">
+        <span data-i18n="subtotal">Subtotal</span>
+        <strong id="cartTotal">$0 COP</strong>
+      </div>
+      <button type="button" class="btn-primary" style="width:100%;" id="checkoutCartBtn" data-i18n="goPay">Ir a pagar</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishDrawer" aria-label="Productos guardados">
+    <div class="drawer-head">
+      <h3 data-i18n="wishTitle">Guardados</h3>
+      <button type="button" class="icon-close" id="closeWishBtn">×</button>
+    </div>
+    <div class="drawer-body" id="wishBody"></div>
+  </aside>
+
+  <!-- Modal Detalle + Recomendaciones -->
+  <div class="modal-wrap" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-inner">
+        <div class="modal-media"><img id="modalImg" src="" alt="" /></div>
+        <div class="modal-content">
+          <button type="button" class="icon-close modal-close-abs" id="closeModalBtn">×</button>
+          <span class="product-cat" id="modalCat"></span>
+          <h3 id="modalTitle"></h3>
+          <div class="product-meta-row" id="modalMetaRow"></div>
+          <p id="modalDesc" style="font-size:13.5px;color:var(--muted);margin:0 0 8px;"></p>
+          <ul id="modalFeatures"></ul>
+          <div class="product-price-row">
+            <span class="price-main" id="modalPrice"></span>
+            <span class="price-note" id="modalFormat"></span>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <button type="button" class="btn-primary" id="modalBuyBtn" data-i18n="buyNow">Comprar ahora</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn-secondary" id="modalAddBtn" data-i18n="add">Agregar</button>
+              <button type="button" class="btn-sm btn-sm-soft" id="modalShareBtn" data-i18n="share">Compartir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-recs">
+        <h4 data-i18n="recsTitle">Compleméntalo con</h4>
+        <div class="rec-grid" id="modalRecsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot Flotante -->
+  <button type="button" class="bot-fab" id="botToggleBtn" aria-label="Asistente Códice Studio">
+    <span>◉</span><span class="bot-label" data-i18n="botBtn">¿Dudas?</span>
+  </button>
+  <aside class="bot-panel" id="botPanel" aria-label="Asistente de tienda">
+    <div class="bot-head">
+      <div><strong>Códice Bot</strong><span data-i18n="botSub">Asistente de la tienda</span></div>
+      <button type="button" class="icon-close" id="botCloseBtn" style="width:28px;height:28px;font-size:16px;">×</button>
+    </div>
+    <div class="bot-messages" id="botMessages"></div>
+    <div class="bot-chips" id="botChips"></div>
+    <form class="bot-input-row" id="botForm">
+      <input type="text" id="botInput" placeholder="Pregunta sobre precios, formatos..." />
+      <button type="submit">→</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const IMG_MAP = {"logo": "assets/logo.webp", "libro": "assets/libro.webp", "plantilla": "assets/plantilla.webp", "cuaderno": "assets/cuaderno.webp"};
+    const DEFAULT_CFG = {"studio": {"brand": "Códice Studio", "creatorName": "[Añade tu nombre o alias]", "location": "Colombia", "email": "soporte@codicestudio.com", "instagram": "@codicestudio", "responseTime": {"es": "1 a 2 días hábiles", "en": "1–2 business days"}, "lastUpdated": {"es": "30 de diciembre de 2026", "en": "December 30, 2026"}, "siteUrl": "https://codicestudio.netlify.app"}, "checkoutLinks": {"libro": "", "plantilla": "", "cuaderno": "", "bundle": ""}, "promo": {"enabled": false, "labelEs": "Descuento especial de temporada", "labelEn": "Special seasonal discount", "percent": 0, "startDate": "", "endDate": ""}, "promoCodes": {}, "products": [{"id": "libro", "category": "ebook", "format": "PDF", "salesCount": 0, "version": "1.0", "containBook": true, "imageKey": "libro", "prices": {"COP": 35000, "USD": 9, "MXN": 175, "EUR": 8}, "es": {"categoryLabel": "Ebook / Guía práctica", "title": "Finanzas desde Cero", "shortDesc": "Presupuesto, ahorro y control de deudas explicado con claridad, calma y un plan realista.", "fullDesc": "Una guía directa pensada para empezar a ordenar tu dinero sin tecnicismos ni fórmulas abrumadoras. Incluye ejemplos cotidianos y una hoja de ruta aplicable desde tu próximo ingreso.", "features": ["Cómo entender tus ingresos y gastos sin fórmulas complicadas", "Plan paso a paso para armar tu primer presupuesto real", "Estrategias claras de ahorro y control de deudas", "Formato PDF listo para leer en celular, tablet o computador"]}, "en": {"categoryLabel": "Ebook / Practical Guide", "title": "Personal Finance from Zero", "shortDesc": "Budgeting, saving, and debt control explained with clarity, calm, and a realistic plan.", "fullDesc": "A straightforward guide built to organize your money without jargon or overwhelming spreadsheets. Includes everyday examples and a step-by-step plan ready for your next paycheck.", "features": ["Understand income and expenses without complicated formulas", "Step-by-step plan to build your first realistic budget", "Clear saving and debt-control strategies", "PDF ready for phone, tablet, or desktop reading"]}}, {"id": "plantilla", "category": "plantilla", "format": "XLSX / Sheets", "salesCount": 0, "version": "1.0", "containBook": false, "imageKey": "plantilla", "prices": {"COP": 45000, "USD": 12, "MXN": 230, "EUR": 11}, "es": {"categoryLabel": "Plantilla automática", "title": "Control Total de Finanzas", "shortDesc": "Hoja de cálculo con tablero resumen, regla 50/30/20, fondo de emergencia y plan de deudas.", "fullDesc": "Sistema automatizado en 4 pestañas para ver en segundos a dónde se va tu dinero. Diseñado para registrar gastos en segundos con listas desplegables y gráficos claros.", "features": ["4 pestañas: Resumen, Movimientos, Fondo y Metas, y Plan Deudas", "Fórmulas automáticas y gráfico de Meta Ideal vs Real (50/30/20)", "Listas desplegables para registrar cada gasto en segundos", "Compatible con Microsoft Excel y Google Sheets gratis"]}, "en": {"categoryLabel": "Automated Template", "title": "Total Finance Control", "shortDesc": "Spreadsheet with summary dashboard, 50/30/20 rule, emergency fund, and debt plan.", "fullDesc": "An automated 4-tab system that shows where your money goes in seconds. Built for fast expense logging with dropdown categories and clean comparison charts.", "features": ["4 tabs: Summary, Transactions, Fund & Goals, and Debt Plan", "Automatic formulas and Ideal vs Actual 50/30/20 chart", "Dropdown menus for quick daily tracking", "Compatible with Microsoft Excel and free Google Sheets"]}}, {"id": "cuaderno", "category": "imprimible", "format": "PDF · 10 págs.", "salesCount": 0, "version": "1.0", "containBook": false, "imageKey": "cuaderno", "prices": {"COP": 29000, "USD": 7, "MXN": 140, "EUR": 7}, "es": {"categoryLabel": "Cuaderno imprimible", "title": "Reto 30 Días + Checklists", "shortDesc": "Cuaderno de trabajo A4 de 10 páginas sin marcas de agua internas para llevar el reto en papel.", "fullDesc": "Diez páginas limpias listas para imprimir en casa o anotar en tablet. Diseñado para bajar el ruido mental, auditar suscripciones y construir el hábito financiero día a día.", "features": ["Diagnóstico rápido, calendario de fijos y regla 50/30/20", "Checklist guiado de 30 días dividido en 4 semanas", "Tracker de gastos hormiga y auditoría de suscripciones", "Mapa visual del fondo de emergencia (5% a 100%) y cierre mensual"]}, "en": {"categoryLabel": "Printable Workbook", "title": "30-Day Challenge + Checklists", "shortDesc": "10-page A4 workbook with clean internal pages designed to run the challenge on paper.", "fullDesc": "Ten crisp pages ready to print at home or annotate on a tablet. Built to reduce mental clutter, audit subscriptions, and build consistent financial habits.", "features": ["Quick diagnosis, fixed-bills calendar, and 50/30/20 split", "Guided 30-day checklist broken into 4 weeks", "Small-leak expense tracker and subscription audit", "Visual emergency fund map (5%–100%) and monthly review"]}}], "bundle": {"id": "bundle", "format": "Pack 3 en 1", "salesCount": 0, "imageKey": "plantilla", "prices": {"COP": 69000, "USD": 18, "MXN": 350, "EUR": 17}, "oldPrices": {"COP": 109000, "USD": 28, "MXN": 545, "EUR": 26}}};
+    const SUBPAGES = {"sobre-nosotros": {"label": "Sobre nosotros", "eyebrow": "Estudio · Identidad", "title": "Sobre Códice Studio", "body": "\n          <p><strong>Códice Studio</strong> nace como un proyecto de creador independiente desde Colombia, con el propósito de diseñar herramientas digitales sobrias, claras y verdaderamente útiles para la vida cotidiana.</p>\n          <h2>Por qué existe este proyecto</h2>\n          <p>Muchas plantillas y guías en internet están llenas de ruido visual, menús confusos o suscripciones mensuales innecesarias. Aquí apostamos por lo contrario: un enfoque editorial minimalista donde cada página, tabla y checklist cumple una función concreta.</p>\n          <h2>Quién está detrás</h2>\n          <div class=\"legal-callout\">\n            <strong>Dirección y diseño independiente</strong>\n            Proyecto creado y mantenido por [Añade tu nombre o alias] desde Colombia. Puedes editar este nombre y agregar tu historia real en <code>sobre-nosotros.html</code> o desde el panel Admin local.\n          </div>\n          <h2>Nuestros principios</h2>\n          <table class=\"info-table\">\n            <thead><tr><th>Principio</th><th>Qué significa para ti</th></tr></thead>\n            <tbody>\n              <tr><td><strong>Claridad sobre exceso</strong></td><td>Herramientas directas y aplicables hoy mismo, sin relleno.</td></tr>\n              <tr><td><strong>Transparencia real</strong></td><td>Mostramos el formato exacto, sin reseñas falsas ni contadores inflados.</td></tr>\n              <tr><td><strong>Propiedad permanente</strong></td><td>Pago único, sin mensualidades y acceso a futuras actualizaciones de versión.</td></tr>\n            </tbody>\n          </table>"}, "contacto": {"label": "Contacto y soporte", "eyebrow": "Estudio · Atención", "title": "Contacto y soporte", "body": "\n          <p>¿Tienes dudas antes de comprar, no recibiste tu archivo o quieres reportar una incidencia? Escríbenos por estos canales.</p>\n          <div class=\"contact-card\">\n            <div class=\"contact-row\">\n              <div><div class=\"contact-label\">Correo de soporte</div><div class=\"contact-val\">soporte@codicestudio.com</div></div>\n              <button type=\"button\" class=\"btn-sm btn-sm-dark\" id=\"copyEmailBtn\">Copiar correo</button>\n            </div>\n            <div class=\"contact-row\">\n              <div><div class=\"contact-label\">Instagram</div><div class=\"contact-val\">@codicestudio</div></div>\n              <span style=\"font-size:12.5px;color:var(--muted);\">Mensajes directos</span>\n            </div>\n            <div class=\"contact-row\">\n              <div><div class=\"contact-label\">Tiempo estimado de respuesta</div><div class=\"contact-val\">1 a 2 días hábiles</div></div>\n              <span style=\"font-size:12.5px;color:var(--muted);\">Colombia</span>\n            </div>\n          </div>\n          <h2>Enviar mensaje rápido</h2>\n          <form id=\"contactForm\" style=\"background:var(--paper);border:1px solid var(--sand);padding:22px;\">\n            <div class=\"review-grid-2\">\n              <div class=\"field-group\"><label for=\"cName\">Nombre</label><input type=\"text\" id=\"cName\" required /></div>\n              <div class=\"field-group\"><label for=\"cEmail\">Correo</label><input type=\"email\" id=\"cEmail\" required /></div>\n            </div>\n            <div class=\"field-group\"><label for=\"cSubject\">Asunto</label><input type=\"text\" id=\"cSubject\" placeholder=\"Duda, soporte de descarga, licencia...\" required /></div>\n            <div class=\"field-group\"><label for=\"cMsg\">Mensaje</label><textarea id=\"cMsg\" required></textarea></div>\n            <button type=\"submit\" class=\"btn-primary\">Preparar correo</button>\n            <p style=\"font-size:12px;color:var(--muted);margin:10px 0 0;\">Abre tu app de correo lista para enviar (o conecta Formspree en el código cuando quieras envíos directos desde la web).</p>\n          </form>"}, "licencia": {"label": "Licencia de uso", "eyebrow": "Legal · Propiedad intelectual", "title": "Licencia de uso y actualizaciones", "body": "\n          <p>Al adquirir cualquier producto digital de <strong>Códice Studio</strong> (ebooks en PDF, plantillas en Excel/Google Sheets o cuadernos imprimibles), recibes una <strong>licencia personal, no exclusiva e intransferible</strong> bajo las siguientes condiciones:</p>\n          <div class=\"license-grid\">\n            <div class=\"license-box\">\n              <h3>✓ Sí está permitido</h3>\n              <ul>\n                <li>Usar los archivos de forma ilimitada para tu organización personal o familiar.</li>\n                <li>Imprimir copias en papel del cuaderno o las guías para uso propio o de tu hogar.</li>\n                <li>Duplicar tu copia personal de la plantilla Excel/Sheets para distintos años o metas.</li>\n                <li>Guardar copias de respaldo privadas en tus dispositivos personales.</li>\n              </ul>\n            </div>\n            <div class=\"license-box\">\n              <h3>✕ No está permitido</h3>\n              <ul>\n                <li>Compartir, reenviar o publicar los archivos digitales en grupos, redes, foros o nubes públicas.</li>\n                <li>Revender, alquilar, sublicenciar o regalar el archivo original o una versión modificada.</li>\n                <li>Eliminar créditos o atribuirte la autoría del diseño, los textos o las fórmulas.</li>\n                <li>Usar los archivos dentro de cursos, asesorías pagadas o packs comerciales sin permiso escrito.</li>\n              </ul>\n            </div>\n          </div>\n          <h2>Actualizaciones gratuitas para compradores</h2>\n          <div class=\"legal-callout\">\n            <strong>Si lanzamos una nueva versión, la recibes sin costo adicional</strong>\n            Cuando publiquemos mejoras, correcciones o nuevas ediciones (por ejemplo, de la versión <code>v1.0</code> a la <code>v2.0</code>) de un producto que ya adquiriste, todas las personas que lo hayan comprado previamente recibirán la nueva versión sin volver a pagar, mediante su acceso en Hotmart/Gumroad o notificación al correo registrado en la compra.\n          </div>\n          <h2>Propiedad intelectual</h2>\n          <p>Todos los diseños, diagramaciones, fórmulas, textos y recursos gráficos pertenecen a Códice Studio. La compra otorga el derecho de uso descrito arriba, no la transferencia de derechos de autor.</p>\n          <h2>¿Necesitas una licencia ampliada?</h2>\n          <p>Para talleres, empresas o equipos de trabajo, escríbenos desde <a href=\"#\" data-page=\"contacto\" style=\"color:var(--espresso);font-weight:600;text-decoration:underline;\">Contacto y soporte</a>.</p>"}, "devoluciones": {"label": "Política de devoluciones", "eyebrow": "Legal · Compras digitales", "title": "Política de devoluciones", "body": "\n          <div class=\"legal-callout\">\n            <strong>Resumen directo</strong>\n            Por tratarse de productos digitales de descarga inmediata e irrevocable, <strong>no ofrecemos devoluciones ni reembolsos</strong> una vez completada la compra, salvo en caso de archivo defectuoso o cobro duplicado.\n          </div>\n          <h2>Excepciones cubiertas</h2>\n          <ul>\n            <li><strong>Archivo defectuoso o corrupto:</strong> si el archivo no abre, presenta un error técnico que impide su uso o no corresponde al producto descrito, te enviaremos una copia corregida o gestionaremos el reembolso si no podemos resolverlo.</li>\n            <li><strong>Cobro duplicado:</strong> si la plataforma de pago registra dos veces el mismo pedido por error técnico, te ayudaremos a reembolsar el cargo adicional en su totalidad.</li>\n          </ul>\n          <h2>Cómo reportarlo</h2>\n          <p>Escríbenos dentro de los primeros <strong>7 días calendario</strong> desde la compra indicando el correo usado en el pago, el número de recibo (Hotmart o Gumroad) y una breve descripción o captura. Respondemos en 1 a 2 días hábiles.</p>"}, "terminos": {"label": "Términos y condiciones", "eyebrow": "Legal · Condiciones generales", "title": "Términos y condiciones", "body": "\n          <p>Al navegar por el sitio web de <strong>Códice Studio</strong> o adquirir cualquiera de sus productos digitales, aceptas estos términos y condiciones.</p>\n          <h2>1. Naturaleza de los productos</h2>\n          <p>Todos los artículos ofrecidos son exclusivamente <strong>productos digitales descargables</strong> (archivos PDF y hojas de cálculo compatibles con Excel y Google Sheets). No se realizan envíos físicos.</p>\n          <h2>2. Precios, moneda y pagos</h2>\n          <p>Los precios en COP, USD, MXN y EUR son referenciales de pago único y pueden actualizarse sin afectar compras previas. El cobro real y la entrega automática se procesan mediante <strong>Hotmart</strong> o <strong>Gumroad</strong>.</p>\n          <h2>3. Descuentos y códigos promocionales</h2>\n          <p>Los códigos promocionales difundidos en redes sociales o fechas especiales aplican únicamente durante su vigencia y deben validarse en el checkout final antes de pagar.</p>\n          <h2>4. Carácter informativo</h2>\n          <p>Nuestros materiales de finanzas personales tienen fines educativos y de organización personal. No constituyen asesoría financiera, contable, tributaria ni legal personalizada.</p>\n          <h2>5. Legislación aplicable</h2>\n          <p>Estos términos se interpretan conforme a las normas aplicables en Colombia, sin perjuicio de las protecciones obligatorias al consumidor del país desde donde se realice la compra.</p>"}, "privacidad": {"label": "Política de privacidad", "eyebrow": "Legal · Datos personales", "title": "Política de privacidad", "body": "\n          <p>En <strong>Códice Studio</strong> respetamos tu privacidad y recopilamos únicamente lo mínimo necesario.</p>\n          <h2>1. Datos de pago</h2>\n          <p>Esta página web <strong>no solicita, procesa ni almacena datos de tarjetas de crédito, débito ni cuentas bancarias</strong>. Los pagos se completan en el entorno seguro de Hotmart o Gumroad.</p>\n          <h2>2. Almacenamiento local del navegador</h2>\n          <p>Usamos <code>localStorage</code> únicamente en tu dispositivo para recordar tu idioma, moneda, bolsa de compras, productos favoritos, reseñas guardadas y ajustes locales del panel Admin. No vendemos ni compartimos estos datos.</p>\n          <h2>3. Contacto y soporte</h2>\n          <p>Los mensajes que envíes por correo o formulario se usan exclusivamente para responder tu consulta o resolver un inconveniente con tu archivo.</p>\n          <p>Puedes solicitar la eliminación de cualquier correo previo desde <a href=\"#\" data-page=\"contacto\" style=\"color:var(--espresso);font-weight:600;text-decoration:underline;\">Contacto y soporte</a>.</p>"}};
+    const PREVIEW_MODE = false;
+
+    let CFG = JSON.parse(JSON.stringify(DEFAULT_CFG));
+    try {
+      const savedCfg = localStorage.getItem("codice_studio_config_v2");
+      if (savedCfg) CFG = JSON.parse(savedCfg);
+    } catch (_) {}
+
+    const I18N = {
+      es: {
+        navFocus: "Enfoque", navCatalog: "Catálogo", navBundle: "Bundle", navReviews: "Reseñas", navFaq: "Preguntas",
+        bag: "Bolsa", bagTitle: "Tu bolsa", wishTitle: "Guardados", subtotal: "Subtotal", goPay: "Ir a pagar",
+        apply: "Aplicar", buyNow: "Comprar ahora", details: "Ver detalles", add: "Agregar", share: "Compartir",
+        heroEyebrow: "Códice Studio · Estudio Editorial Digital",
+        heroTitle: "Claridad, método y diseño para tu vida cotidiana.",
+        heroDesc: "Creamos sistemas digitales sobrios y prácticos para que organices tu tiempo, tus metas y tus finanzas sin ruido, sin suscripciones y con estética editorial atemporal.",
+        heroCta1: "Explorar catálogo", heroCta2: "Nuestro enfoque",
+        heroMeta1: "Diseño editorial suizo", heroMeta2: "Pago único", heroMeta3: "Actualizaciones gratis",
+        hbpSub: "Herramientas digitales independientes",
+        p1t: "Sistemas sin ruido", p1d: "Cada recurso elimina lo innecesario y se enfoca en lo que puedes aplicar hoy.",
+        p2t: "Estética editorial", p2d: "Tipografía clara, jerarquía precisa y formatos pensados para pantalla o papel.",
+        p3t: "Actualizaciones incluidas", p3d: "Si lanzamos una nueva versión del producto que compraste, la recibes sin costo extra.",
+        manEyebrow: "Enfoque editorial", manQuote: "«Un buen sistema no complica tu rutina: te devuelve calma y espacio mental.»",
+        manBody: "Códice Studio nace como un proyecto independiente desde Colombia con una idea simple: diseñar herramientas digitales tan claras y duraderas como un buen libro impreso. Empezamos con nuestra colección de finanzas personales.",
+        pil1t: "Práctico", pil1d: "Listo para usarse en minutos, no para acumular polvo digital.",
+        pil2t: "Transparente", pil2d: "Sin reseñas inventadas, sin suscripciones ocultas ni urgencia falsa.",
+        pil3t: "Directo", pil3d: "Pago seguro vía Hotmart o Gumroad y descarga inmediata.",
+        catEyebrow: "Catálogo", catTitle: "Colección 01 · Finanzas personales",
+        fAll: "Todos", fEbook: "Ebooks", fTemplate: "Plantillas", fPrint: "Imprimibles",
+        oneTime: "Pago único", newColl: "Nueva colección", salesLabel: "ventas",
+        bunEyebrow: "Mejor relación valor · Ahorra 37%", bunTitle: "Sistema Completo: Finanzas desde 0",
+        bunDesc: "Llévate las 3 herramientas juntas para pasar de la teoría a la acción el mismo día.",
+        bunBadge: "Bundle 3 en 1", bunSub: "Pago único · Incluye los 3 archivos + futuras actualizaciones",
+        bunBuy: "Comprar Bundle Completo", bunAdd: "Agregar Bundle a la bolsa",
+        procEyebrow: "Proceso", procTitle: "Cómo recibes tus archivos",
+        s1t: "Pago seguro", s1d: "Completa tu compra en Hotmart o Gumroad con tarjetas, débito o medios locales.",
+        s2t: "Entrega automática", s2d: "En segundos llega a tu correo el enlace directo para descargar tus archivos.",
+        s3t: "Tuyo y actualizado", s3d: "Sin mensualidades. Si publicamos una nueva versión del producto, la recibes gratis.",
+        tr1t: "Checkout protegido", tr1d: "Procesado por Hotmart / Gumroad",
+        tr2t: "Sin suscripción", tr2d: "Un único pago de por vida",
+        tr3t: "Actualizaciones gratis", tr3d: "Incluido en tu licencia",
+        tr4t: "Soporte directo", tr4d: "Atención real por correo",
+        revEyebrow: "Comunidad", revTitle: "Reseñas de compradores", writeRev: "Escribir una reseña",
+        revFormTitle: "Comparte tu experiencia", revFormNote: "Exclusivo para compradores con código de recibo de Hotmart o Gumroad.",
+        lblName: "Nombre o alias", lblProduct: "Producto", lblCode: "Código de compra", lblRating: "Calificación", lblComment: "Tu reseña",
+        pubRev: "Publicar reseña", cancel: "Cancelar",
+        faqEyebrow: "Ayuda", faqTitle: "Preguntas frecuentes",
+        ftTag: "Proyecto independiente de productos digitales con diseño editorial minimalista. Creado en Colombia.",
+        ftColShop: "Tienda", ftColStudio: "Estudio", ftColLegal: "Legal", ftHome: "Inicio",
+        ftAbout: "Sobre nosotros", ftContact: "Contacto y soporte",
+        ftLicense: "Licencia de uso", ftRefund: "Política de devoluciones", ftTerms: "Términos y condiciones", ftPrivacy: "Política de privacidad",
+        ftPay: "Descargas digitales · Pago único vía Hotmart / Gumroad",
+        recsTitle: "Compleméntalo con", botBtn: "¿Dudas?", botSub: "Asistente de la tienda",
+        botGreet: "Hola, soy Códice Bot. Pregúntame sobre precios, formatos (PDF / Excel / Sheets), licencia, actualizaciones gratis o devoluciones."
+      },
+      en: {
+        navFocus: "Focus", navCatalog: "Catalog", navBundle: "Bundle", navReviews: "Reviews", navFaq: "FAQ",
+        bag: "Bag", bagTitle: "Your bag", wishTitle: "Saved", subtotal: "Subtotal", goPay: "Checkout",
+        apply: "Apply", buyNow: "Buy now", details: "Details", add: "Add", share: "Share",
+        heroEyebrow: "Códice Studio · Digital Editorial Studio",
+        heroTitle: "Clarity, method, and design for everyday life.",
+        heroDesc: "We craft calm, practical digital systems to organize your time, goals, and finances — no clutter, no subscriptions, timeless editorial design.",
+        heroCta1: "Explore catalog", heroCta2: "Our approach",
+        heroMeta1: "Swiss editorial design", heroMeta2: "One-time payment", heroMeta3: "Free updates",
+        hbpSub: "Independent digital tools",
+        p1t: "Zero clutter", p1d: "Every resource removes the unnecessary and focuses on what works today.",
+        p2t: "Editorial craft", p2d: "Clear typography and hierarchy built for both screen and paper.",
+        p3t: "Free updates", p3d: "If we release a newer version of a product you bought, you get it free.",
+        manEyebrow: "Editorial approach", manQuote: "“A good system doesn't complicate your routine: it gives you back calm and mental space.”",
+        manBody: "Códice Studio started as an independent project from Colombia with one simple goal: design digital tools as clear and lasting as a printed book.",
+        pil1t: "Practical", pil1d: "Ready to use in minutes, not left collecting digital dust.",
+        pil2t: "Transparent", pil2d: "No fake reviews, no hidden subscriptions, no false urgency.",
+        pil3t: "Direct", pil3d: "Secure checkout via Hotmart or Gumroad with instant download.",
+        catEyebrow: "Catalog", catTitle: "Collection 01 · Personal Finance",
+        fAll: "All", fEbook: "Ebooks", fTemplate: "Templates", fPrint: "Printables",
+        oneTime: "One-time", newColl: "New release", salesLabel: "sales",
+        bunEyebrow: "Best value · Save 37%", bunTitle: "Complete System: Finance from Zero",
+        bunDesc: "Get all 3 tools together to go from theory to action the same day.",
+        bunBadge: "3-in-1 Bundle", bunSub: "One-time payment · Includes all 3 files + future updates",
+        bunBuy: "Buy Complete Bundle", bunAdd: "Add Bundle to bag",
+        procEyebrow: "Process", procTitle: "How you receive your files",
+        s1t: "Secure checkout", s1d: "Complete payment on Hotmart or Gumroad using card or local methods.",
+        s2t: "Instant delivery", s2d: "Your direct download link arrives in your inbox within seconds.",
+        s3t: "Yours & updated", s3d: "No monthly fees. Future version updates are delivered free.",
+        tr1t: "Protected checkout", tr1d: "Powered by Hotmart / Gumroad",
+        tr2t: "No subscription", tr2d: "One-time lifetime purchase",
+        tr3t: "Free updates", tr3d: "Included in your license",
+        tr4t: "Direct support", tr4d: "Real email assistance",
+        revEyebrow: "Community", revTitle: "Buyer reviews", writeRev: "Write a review",
+        revFormTitle: "Share your experience", revFormNote: "Exclusive for buyers with a Hotmart or Gumroad receipt code.",
+        lblName: "Name or alias", lblProduct: "Product", lblCode: "Order code", lblRating: "Rating", lblComment: "Your review",
+        pubRev: "Publish review", cancel: "Cancel",
+        faqEyebrow: "Help", faqTitle: "Frequently asked questions",
+        ftTag: "Independent digital products studio with Swiss editorial minimalism. Made in Colombia.",
+        ftColShop: "Shop", ftColStudio: "Studio", ftColLegal: "Legal", ftHome: "Home",
+        ftAbout: "About us", ftContact: "Contact & support",
+        ftLicense: "License", ftRefund: "Refund policy", ftTerms: "Terms & conditions", ftPrivacy: "Privacy policy",
+        ftPay: "Digital downloads · One-time payment via Hotmart / Gumroad",
+        recsTitle: "Pair it with", botBtn: "Questions?", botSub: "Store assistant",
+        botGreet: "Hi! I'm Códice Bot. Ask me about prices, formats (PDF / Excel / Sheets), license, free updates, or refunds."
+      }
+    };
+
+    function detectInitialPrefs() {
+      const langNav = (navigator.language || "es").toLowerCase();
+      const lang = langNav.startsWith("en") ? "en" : "es";
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      let curr = "USD";
+      if (tz.includes("bogota") || langNav.includes("-co")) curr = "COP";
+      else if (tz.includes("mexico") || langNav.includes("-mx")) curr = "MXN";
+      else if (tz.includes("europe/") || langNav.includes("-es")) curr = "EUR";
+      return { lang, curr };
+    }
+
+    const savedPrefs = (() => {
+      try { return JSON.parse(localStorage.getItem("codice_prefs_v2") || "null"); } catch (_) { return null; }
+    })();
+    const initialPrefs = savedPrefs || detectInitialPrefs();
+
+    let state = {
+      lang: initialPrefs.lang || "es",
+      currency: initialPrefs.curr || "COP",
+      filter: "todos",
+      revFilter: "todos",
+      revRating: 5,
+      cart: [],
+      wishlist: [],
+      reviews: [],
+      activeCode: null,
+      activeProductId: null
+    };
+
+    try { state.cart = JSON.parse(localStorage.getItem("codice_studio_cart") || "[]"); } catch (_) {}
+    try { state.wishlist = JSON.parse(localStorage.getItem("codice_studio_wish") || "[]"); } catch (_) {}
+    try { state.reviews = JSON.parse(localStorage.getItem("codice_studio_reviews") || "[]"); } catch (_) {}
+
+    function savePrefs() { try { localStorage.setItem("codice_prefs_v2", JSON.stringify({ lang: state.lang, curr: state.currency })); } catch (_) {} }
+    function saveCart() { try { localStorage.setItem("codice_studio_cart", JSON.stringify(state.cart)); } catch (_) {} }
+    function saveWish() { try { localStorage.setItem("codice_studio_wish", JSON.stringify(state.wishlist)); } catch (_) {} }
+    function saveReviews() { try { localStorage.setItem("codice_studio_reviews", JSON.stringify(state.reviews)); } catch (_) {} }
+
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.es[key] || key; }
+    function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function getActiveSeasonalPct() {
+      const pr = CFG.promo || {};
+      if (!pr.enabled || !(pr.percent > 0)) return 0;
+      const today = new Date().toISOString().slice(0, 10);
+      if (pr.startDate && today < pr.startDate) return 0;
+      if (pr.endDate && today > pr.endDate) return 0;
+      return pr.percent;
+    }
+
+    function getDiscountedAmount(amount) {
+      const sPct = getActiveSeasonalPct();
+      const cPct = state.activeCode ? (CFG.promoCodes[state.activeCode] || 0) : 0;
+      const pct = Math.max(sPct, cPct);
+      return pct > 0 ? Math.round(amount * (1 - pct / 100)) : amount;
+    }
+
+    function fmtMoney(amount, curr) {
+      const c = curr || state.currency;
+      if (c === "COP") return "$" + Number(amount).toLocaleString("es-CO") + " COP";
+      if (c === "MXN") return "$" + Number(amount).toLocaleString("es-MX") + " MXN";
+      if (c === "EUR") return "€" + Number(amount).toFixed(0) + " EUR";
+      return "$" + Number(amount).toFixed(0) + " USD";
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = state.lang;
+      document.getElementById("langSelect").value = state.lang;
+      document.getElementById("currSelect").value = state.currency;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      const pr = CFG.promo || {};
+      const banner = document.getElementById("promoBanner");
+      const pct = getActiveSeasonalPct();
+      if (pct > 0) {
+        banner.textContent = (state.lang === "en" ? pr.labelEn : pr.labelEs) + " · -" + pct + "%";
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+      renderProducts(); renderBundle(); renderCart(); renderWish(); renderReviews(); renderFaq(); initBot();
+    }
+
+    function hydrateStaticImages() {
+      document.querySelectorAll("[data-img-key]").forEach((img) => {
+        const k = img.dataset.imgKey;
+        if (IMG_MAP[k]) img.src = IMG_MAP[k];
+      });
+    }
+
+    function getProductRating(pid) {
+      const list = state.reviews.filter((r) => r.productId === pid);
+      if (list.length === 0) return { avg: 0, count: 0 };
+      const sum = list.reduce((a, r) => a + Number(r.rating || 5), 0);
+      return { avg: sum / list.length, count: list.length };
+    }
+
+    function starsString(n) {
+      const full = Math.max(0, Math.min(5, Math.round(n)));
+      return "★".repeat(full) + "☆".repeat(5 - full);
+    }
+
+    function shareProduct(pid) {
+      const p = CFG.products.find((x) => x.id === pid);
+      if (!p) return;
+      const url = window.location.href.split("?")[0].split("#")[0] + "?producto=" + pid;
+      const title = p[state.lang].title + " — Códice Studio";
+      if (navigator.share) {
+        navigator.share({ title, text: p[state.lang].shortDesc, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => showToast(state.lang === "en" ? "Product link copied." : "Enlace del producto copiado.")).catch(() => showToast(url));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function toggleWish(pid) {
+      if (state.wishlist.includes(pid)) {
+        state.wishlist = state.wishlist.filter((x) => x !== pid);
+        showToast(state.lang === "en" ? "Removed from saved." : "Quitado de guardados.");
+      } else {
+        state.wishlist.push(pid);
+        showToast(state.lang === "en" ? "Saved to your list." : "Guardado en favoritos.");
+      }
+      saveWish(); renderProducts(); renderWish();
+    }
+
+    function handleCheckout(id) {
+      const url = ((CFG.checkoutLinks || {})[id] || "").trim();
+      if (url && /^https?:\/\//i.test(url)) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        showToast(state.lang === "en"
+          ? "Add your Hotmart or Gumroad URL in admin.html or config.json."
+          : "Conecta tu enlace de Hotmart o Gumroad en admin.html o config.json.");
+      }
+    }
+
+    function addToCart(id) {
+      if (state.cart.includes(id)) {
+        openCart(); return;
+      }
+      if (id === "bundle") state.cart = ["bundle"];
+      else {
+        state.cart = state.cart.filter((x) => x !== "bundle");
+        state.cart.push(id);
+      }
+      saveCart(); renderCart();
+      showToast(state.lang === "en" ? "Added to your bag." : "Agregado a tu bolsa.");
+      openCart();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const list = state.filter === "todos" ? CFG.products : CFG.products.filter((p) => p.category === state.filter);
+      const sPct = getActiveSeasonalPct();
+      grid.innerHTML = list.map((p) => {
+        const loc = p[state.lang];
+        const base = p.prices[state.currency];
+        const finalP = getDiscountedAmount(base);
+        const saved = state.wishlist.includes(p.id);
+        const rat = getProductRating(p.id);
+        const salesTxt = p.salesCount > 0 ? p.salesCount + " " + t("salesLabel") : t("newColl");
+        const ratHtml = rat.count > 0 ? `<span class="rating-chip">★ ${rat.avg.toFixed(1)} (${rat.count})</span>` : `<span>v${p.version || "1.0"}</span>`;
+        return `
+          <article class="product-card">
+            <div class="product-media ${p.containBook ? "contain-book" : ""}">
+              <span class="format-tag">${p.format}</span>
+              <div class="media-actions">
+                <button type="button" class="fab-mini ${saved ? "saved" : ""}" data-wish="${p.id}" title="Guardar">${saved ? "♥" : "♡"}</button>
+                <button type="button" class="fab-mini" data-share="${p.id}" title="Compartir">↗</button>
+              </div>
+              <img src="${IMG_MAP[p.imageKey]}" alt="${escapeHtml(loc.title)}" />
+            </div>
+            <div class="product-body">
+              <span class="product-cat">${escapeHtml(loc.categoryLabel)}</span>
+              <h3 class="product-title">${escapeHtml(loc.title)}</h3>
+              <div class="product-meta-row">
+                ${ratHtml}
+                <span class="sales-chip">${salesTxt}</span>
+              </div>
+              <p class="product-desc">${escapeHtml(loc.shortDesc)}</p>
+              <div class="product-price-row">
+                <div>
+                  ${finalP < base ? `<span class="price-strike">${fmtMoney(base)}</span>` : ""}
+                  <span class="price-main">${fmtMoney(finalP)}</span>
+                </div>
+                <span class="price-note">${sPct > 0 && finalP < base ? "-" + sPct + "%" : t("oneTime")}</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-sm btn-sm-dark btn-buy-full" data-buy="${p.id}">${t("buyNow")}</button>
+                <button type="button" class="btn-sm btn-sm-light" data-detail="${p.id}">${t("details")}</button>
+                <button type="button" class="btn-sm btn-sm-soft" data-add="${p.id}">${t("add")}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+      grid.querySelectorAll("[data-buy]").forEach((b) => b.addEventListener("click", () => handleCheckout(b.dataset.buy)));
+      grid.querySelectorAll("[data-detail]").forEach((b) => b.addEventListener("click", () => openModal(b.dataset.detail)));
+      grid.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addToCart(b.dataset.add)));
+      grid.querySelectorAll("[data-wish]").forEach((b) => b.addEventListener("click", () => toggleWish(b.dataset.wish)));
+      grid.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => shareProduct(b.dataset.share)));
+    }
+
+    function renderBundle() {
+      document.getElementById("bundleIncludes").innerHTML = CFG.products.map((p) => `
+        <li><span>${escapeHtml(p[state.lang].title)} (${p.format})</span><span class="b-val">${fmtMoney(p.prices[state.currency])}</span></li>
+      `).join("");
+      document.getElementById("bundleOldPrice").textContent = fmtMoney(CFG.bundle.oldPrices[state.currency]);
+      document.getElementById("bundleNowPrice").textContent = fmtMoney(getDiscountedAmount(CFG.bundle.prices[state.currency]));
+    }
+
+    function renderWish() {
+      document.getElementById("wishCount").textContent = String(state.wishlist.length);
+      const body = document.getElementById("wishBody");
+      if (state.wishlist.length === 0) {
+        body.innerHTML = `<div class="cart-empty">${state.lang === "en" ? "No saved products yet. Tap ♡ on any product." : "Aún no tienes productos guardados. Pulsa ♡ en cualquier producto."}</div>`;
+        return;
+      }
+      body.innerHTML = state.wishlist.map((id) => {
+        const p = CFG.products.find((x) => x.id === id);
+        if (!p) return "";
+        return `<div class="cart-row">
+          <img src="${IMG_MAP[p.imageKey]}" alt="" />
+          <div class="cart-row-info">
+            <div class="cart-row-title">${escapeHtml(p[state.lang].title)}</div>
+            <div class="cart-row-price">${fmtMoney(p.prices[state.currency])}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <button type="button" class="btn-remove" style="color:var(--espresso);font-weight:600;" data-wadd="${id}">${t("add")}</button>
+            <button type="button" class="btn-remove" data-wrem="${id}">${state.lang === "en" ? "Remove" : "Quitar"}</button>
+          </div>
+        </div>`;
+      }).join("");
+      body.querySelectorAll("[data-wadd]").forEach((b) => b.addEventListener("click", () => { closeWish(); addToCart(b.dataset.wadd); }));
+      body.querySelectorAll("[data-wrem]").forEach((b) => b.addEventListener("click", () => toggleWish(b.dataset.wrem)));
+    }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = String(state.cart.length);
+      const body = document.getElementById("cartBody");
+      const upsell = document.getElementById("upsellSlot");
+      const promoSlot = document.getElementById("promoAppliedSlot");
+      if (state.cart.length === 0) {
+        body.innerHTML = `<div class="cart-empty">${state.lang === "en" ? "Your bag is empty." : "Tu bolsa está vacía."}</div>`;
+        upsell.innerHTML = ""; promoSlot.textContent = "";
+        document.getElementById("cartTotal").textContent = fmtMoney(0);
+        return;
+      }
+      let sum = 0;
+      body.innerHTML = state.cart.map((id) => {
+        const isBun = id === "bundle";
+        const item = isBun ? CFG.bundle : CFG.products.find((p) => p.id === id);
+        if (!item) return "";
+        const price = item.prices[state.currency];
+        sum += price;
+        const title = isBun ? t("bunTitle") : item[state.lang].title;
+        return `<div class="cart-row">
+          <img src="${IMG_MAP[item.imageKey]}" alt="" />
+          <div class="cart-row-info"><div class="cart-row-title">${escapeHtml(title)}</div><div class="cart-row-price">${fmtMoney(price)}</div></div>
+          <button type="button" class="btn-remove" data-rem="${id}">${state.lang === "en" ? "Remove" : "Quitar"}</button>
+        </div>`;
+      }).join("");
+      body.querySelectorAll("[data-rem]").forEach((b) => b.addEventListener("click", () => {
+        state.cart = state.cart.filter((x) => x !== b.dataset.rem); saveCart(); renderCart();
+      }));
+      const finalSum = getDiscountedAmount(sum);
+      const pct = Math.max(getActiveSeasonalPct(), state.activeCode ? (CFG.promoCodes[state.activeCode] || 0) : 0);
+      promoSlot.textContent = pct > 0 ? (state.lang === "en" ? `Discount applied: -${pct}%` : `Descuento aplicado: -${pct}%`) : "";
+      if (!state.cart.includes("bundle") && state.cart.length >= 2) {
+        upsell.innerHTML = `<div class="bundle-upsell">${state.lang === "en" ? "Save more with the 3-in-1 Bundle:" : "Ahorra más con el Bundle 3 en 1:"} <strong>${fmtMoney(getDiscountedAmount(CFG.bundle.prices[state.currency]))}</strong> <button type="button" class="btn-remove" id="swBun" style="color:var(--espresso);font-weight:700;">${state.lang === "en" ? "Switch" : "Cambiar"}</button></div>`;
+        document.getElementById("swBun").addEventListener("click", () => addToCart("bundle"));
+      } else upsell.innerHTML = "";
+      document.getElementById("cartTotal").textContent = fmtMoney(finalSum);
+    }
+
+    function renderReviews() {
+      const all = state.reviews;
+      const filt = state.revFilter === "todos" ? all : all.filter((r) => r.productId === state.revFilter);
+      if (all.length === 0) {
+        document.getElementById("avgScore").textContent = "—";
+        document.getElementById("avgStars").textContent = "☆☆☆☆☆";
+        document.getElementById("totalReviewsText").textContent = state.lang === "en" ? "No verified reviews yet" : "Aún sin reseñas verificadas";
+      } else {
+        const avg = all.reduce((a, r) => a + Number(r.rating || 5), 0) / all.length;
+        document.getElementById("avgScore").textContent = avg.toFixed(1);
+        document.getElementById("avgStars").textContent = starsString(avg);
+        document.getElementById("totalReviewsText").textContent = all.length + (state.lang === "en" ? " verified reviews" : " reseñas verificadas");
+      }
+      const listEl = document.getElementById("reviewsList");
+      if (filt.length === 0) {
+        listEl.innerHTML = `<div class="reviews-empty">${state.lang === "en" ? "No reviews yet for this filter. If you bought a product, be the first to share your experience." : "Aún no hay reseñas para este filtro. Si ya compraste, sé la primera persona en contar tu experiencia."}</div>`;
+        return;
+      }
+      listEl.innerHTML = filt.map((r) => `
+        <article class="review-card">
+          <div class="review-card-top"><span class="review-stars">${starsString(r.rating)}</span><span class="verified-pill">${state.lang === "en" ? "Verified buyer" : "Compra verificada"}</span></div>
+          <p class="review-text">«${escapeHtml(r.comment)}»</p>
+          <div class="review-meta"><span><strong>${escapeHtml(r.name)}</strong> · ${r.productId}</span><span>${escapeHtml(r.date)} <button type="button" class="btn-remove" data-dr="${r.id}">×</button></span></div>
+        </article>`).join("");
+      listEl.querySelectorAll("[data-dr]").forEach((b) => b.addEventListener("click", () => {
+        state.reviews = state.reviews.filter((x) => x.id !== b.dataset.dr); saveReviews(); renderReviews(); renderProducts();
+      }));
+    }
+
+    function renderFaq() {
+      const faqs = state.lang === "en" ? [
+        { q: "Do I get future updates for free?", a: "Yes. Per our license, whenever we release an updated version of a product you purchased, you receive it at no extra cost." },
+        { q: "What is your refund policy?", a: "Due to instant digital downloads, refunds are not offered except for defective/corrupt files or duplicate charges (reported within 7 days)." },
+        { q: "Does the template work in Google Sheets?", a: "Yes. Upload the .xlsx file to Google Drive and open it with Google Sheets — all formulas use standard compatible functions." },
+        { q: "How do I edit products without coding?", a: "Open admin.html (in the footer) to edit titles, prices, sales counts, promos, and export config.json for Netlify or Vercel." }
+      ] : [
+        { q: "¿Si lanzan una nueva versión del producto me llega gratis?", a: "Sí. Según nuestra licencia, quienes ya compraron un producto reciben sin costo adicional cualquier futura versión o mejora del mismo." },
+        { q: "¿Tienen política de devoluciones?", a: "Por ser descargas digitales inmediatas no realizamos devoluciones, salvo archivo defectuoso/corrupto o cobro duplicado reportado en 7 días." },
+        { q: "¿La plantilla funciona en Google Sheets gratis?", a: "Sí. Puedes abrir el archivo .xlsx en Excel o subirlo a Google Drive y abrirlo con Google Sheets." },
+        { q: "¿Cómo edito precios o códigos sin tocar código?", a: "Entra al enlace Admin local en el pie de página para editar productos, descuentos por fecha y códigos de redes, y descargar tu config.json." }
+      ];
+      document.getElementById("faqList").innerHTML = faqs.map((it, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button type="button" class="faq-q"><span>${it.q}</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">${it.a}</div>
+        </div>`).join("");
+      document.querySelectorAll(".faq-q").forEach((btn) => btn.addEventListener("click", () => btn.parentElement.classList.toggle("open")));
+    }
+
+    function openModal(id) {
+      const p = CFG.products.find((x) => x.id === id);
+      if (!p) return;
+      state.activeProductId = id;
+      const loc = p[state.lang];
+      const rat = getProductRating(id);
+      document.getElementById("modalImg").src = IMG_MAP[p.imageKey];
+      document.getElementById("modalCat").textContent = loc.categoryLabel;
+      document.getElementById("modalTitle").textContent = loc.title;
+      document.getElementById("modalMetaRow").innerHTML = `<span>${rat.count > 0 ? "★ " + rat.avg.toFixed(1) + " (" + rat.count + ")" : (state.lang === "en" ? "No reviews yet" : "Sin reseñas aún")}</span><span class="sales-chip">${p.salesCount > 0 ? p.salesCount + " " + t("salesLabel") : t("newColl")}</span><span>v${p.version || "1.0"}</span>`;
+      document.getElementById("modalDesc").textContent = loc.fullDesc || loc.shortDesc;
+      document.getElementById("modalFeatures").innerHTML = loc.features.map((f) => `<li>${escapeHtml(f)}</li>`).join("");
+      document.getElementById("modalPrice").textContent = fmtMoney(getDiscountedAmount(p.prices[state.currency]));
+      document.getElementById("modalFormat").textContent = p.format;
+      const recs = CFG.products.filter((x) => x.id !== id).slice(0, 2);
+      document.getElementById("modalRecsGrid").innerHTML = recs.map((r) => `
+        <button type="button" class="rec-card" data-rec="${r.id}">
+          <img src="${IMG_MAP[r.imageKey]}" alt="" />
+          <div><strong>${escapeHtml(r[state.lang].title)}</strong><span>${fmtMoney(r.prices[state.currency])}</span></div>
+        </button>`).join("");
+      document.querySelectorAll("[data-rec]").forEach((b) => b.addEventListener("click", () => openModal(b.dataset.rec)));
+      document.getElementById("detailModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("detailModal").classList.remove("open"); }
+    function openCart() { document.getElementById("cartOverlay").classList.add("open"); document.getElementById("cartDrawer").classList.add("open"); }
+    function closeCart() { document.getElementById("cartOverlay").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); }
+    function openWish() { document.getElementById("cartOverlay").classList.add("open"); document.getElementById("wishDrawer").classList.add("open"); }
+    function closeWish() { document.getElementById("cartOverlay").classList.remove("open"); document.getElementById("wishDrawer").classList.remove("open"); }
+
+    // Chatbot de la tienda
+    function initBot() {
+      const msgs = document.getElementById("botMessages");
+      msgs.innerHTML = `<div class="bot-msg bot">${t("botGreet")}</div>`;
+      const chips = state.lang === "en"
+        ? ["Prices", "Formats", "Free updates", "Refunds"]
+        : ["Precios", "Formatos", "Actualizaciones", "Devoluciones"];
+      document.getElementById("botChips").innerHTML = chips.map((c) => `<button type="button" class="bot-chip" data-q="${c}">${c}</button>`).join("");
+      document.querySelectorAll(".bot-chip").forEach((b) => b.addEventListener("click", () => sendBot(b.dataset.q)));
+    }
+    function answerBot(q) {
+      const s = q.toLowerCase();
+      const en = state.lang === "en";
+      if (/precio|price|cuesta|cost|valor|bundle/.test(s)) {
+        return en
+          ? `Ebook: ${fmtMoney(CFG.products[0].prices[state.currency])}, Template: ${fmtMoney(CFG.products[1].prices[state.currency])}, 30-Day PDF: ${fmtMoney(CFG.products[2].prices[state.currency])}, or 3-in-1 Bundle: ${fmtMoney(CFG.bundle.prices[state.currency])}.`
+          : `Ebook: ${fmtMoney(CFG.products[0].prices[state.currency])}, Plantilla: ${fmtMoney(CFG.products[1].prices[state.currency])}, Reto 30 Días: ${fmtMoney(CFG.products[2].prices[state.currency])}, o Bundle 3 en 1: ${fmtMoney(CFG.bundle.prices[state.currency])}.`;
+      }
+      if (/excel|sheets|pdf|formato|format|imprim/.test(s)) {
+        return en ? "The ebook and 30-day workbook are PDF (A4 printable). The finance template works in both Microsoft Excel (.xlsx) and free Google Sheets." : "El libro y el cuaderno de 30 días son PDF (listos para imprimir en A4). La plantilla funciona en Excel (.xlsx) y Google Sheets gratis.";
+      }
+      if (/actualiz|update|versi/.test(s)) {
+        return en ? "Yes! If we publish a newer version of a product you already bought, you receive it free with your existing license." : "Sí. Si publicamos una nueva versión de un producto que ya compraste, la recibirás gratis según nuestra licencia.";
+      }
+      if (/devolu|reembols|refund/.test(s)) {
+        return en ? "Because these are instant digital downloads, refunds are not offered except for defective files or duplicate charges reported within 7 days." : "Por ser descargas digitales inmediatas no hay devoluciones, salvo archivo defectuoso o cobro duplicado reportado en 7 días.";
+      }
+      if (/codigo|código|descuent|promo|coupon/.test(s)) {
+        return en ? "You can enter a social promo code inside your Bag drawer before checkout. Active seasonal promos apply automatically." : "Puedes escribir tu código promocional dentro de la Bolsa antes de ir a pagar. Los descuentos por fecha especial se aplican solos.";
+      }
+      return en ? "You can write to us at " + CFG.studio.email + " and we'll reply in 1–2 business days." : "Puedes escribirnos a " + CFG.studio.email + " y te responderemos en 1 a 2 días hábiles.";
+    }
+    function sendBot(text) {
+      const q = (text || "").trim();
+      if (!q) return;
+      const msgs = document.getElementById("botMessages");
+      msgs.innerHTML += `<div class="bot-msg user">${escapeHtml(q)}</div>`;
+      msgs.innerHTML += `<div class="bot-msg bot">${escapeHtml(answerBot(q))}</div>`;
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    // Navegación subpáginas en preview_mode
+    function openSubpageView(pageId) {
+      const pg = SUBPAGES[pageId];
+      if (!pg) return;
+      const styleText = document.querySelector("style").textContent;
+      const fullHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${pg.title} — Códice Studio</title><style>${styleText}</style></head><body><header><div class="container nav-inner"><a href="#" onclick="window.close();return false;" class="brand"><img class="brand-mark" src="${IMG_MAP.logo}" /><span>Códice Studio</span></a><button type="button" class="back-link" style="margin-bottom:0;" onclick="window.close();">✕ Cerrar</button></div></header><main style="padding:56px 0 80px;"><div class="container"><div class="legal-shell"><div class="legal-header"><span class="eyebrow">${pg.eyebrow}</span><h1>${pg.title}</h1></div><div class="legal-body">${pg.body}</div></div></div></main>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    (async function syncFromSupabase() {
+      if (!window.CodiceDB) return;
+      const store = await window.CodiceDB.loadStore();
+      if (!store) return;
+      if (store.products && store.products.length) {
+        store.products.forEach((row) => {
+          if (row.id === "bundle") {
+            CFG.bundle.prices = { COP: row.price_cop, USD: Number(row.price_usd), MXN: row.price_mxn, EUR: Number(row.price_eur) };
+            CFG.checkoutLinks.bundle = row.checkout_url || CFG.checkoutLinks.bundle;
+          } else {
+            const p = CFG.products.find((x) => x.id === row.id);
+            if (p) {
+              p.version = row.version || p.version;
+              p.salesCount = row.sales_count || 0;
+              p.prices = { COP: row.price_cop, USD: Number(row.price_usd), MXN: row.price_mxn, EUR: Number(row.price_eur) };
+              p.es.title = row.title_es; p.en.title = row.title_en;
+              p.es.shortDesc = row.short_desc_es; p.en.shortDesc = row.short_desc_en;
+              if (row.checkout_url) CFG.checkoutLinks[row.id] = row.checkout_url;
+            }
+          }
+        });
+      }
+      if (store.promo) {
+        CFG.promo = {
+          enabled: !!store.promo.enabled,
+          percent: store.promo.percent || 0,
+          labelEs: store.promo.label_es || "",
+          labelEn: store.promo.label_en || "",
+          startDate: store.promo.start_date || "",
+          endDate: store.promo.end_date || ""
+        };
+      }
+      if (store.reviews && store.reviews.length) {
+        state.reviews = store.reviews.map((r) => ({
+          id: r.id, name: r.author_name, productId: r.product_id,
+          rating: r.rating, comment: r.comment,
+          date: new Date(r.created_at).toLocaleDateString("es-CO", { year: "numeric", month: "short", day: "numeric" })
+        }));
+      }
+      applyI18n();
+    })();
+
+    const cartEmailEl = document.getElementById("cartEmailInput");
+    if (cartEmailEl) {
+      cartEmailEl.addEventListener("change", () => {
+        const email = cartEmailEl.value.trim();
+        if (email && state.cart.length && window.CodiceDB) {
+          window.CodiceDB.syncAbandonedCart({ email, lang: state.lang, items: state.cart });
+        }
+      });
+    }
+  </script>
+</body></html>`;
+      try {
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const w = window.open(url, "_blank");
+        if (w) { setTimeout(() => URL.revokeObjectURL(url), 15000); return; }
+        URL.revokeObjectURL(url);
+      } catch (_) {}
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("pageView").classList.add("active");
+      document.getElementById("pageContent").innerHTML = `<div class="legal-header"><span class="eyebrow">${pg.eyebrow}</span><h1>${pg.title}</h1></div><div class="legal-body">${pg.body}</div>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Listeners
+    document.getElementById("langSelect").addEventListener("change", (e) => { state.lang = e.target.value; savePrefs(); applyI18n(); });
+    document.getElementById("currSelect").addEventListener("change", (e) => { state.currency = e.target.value; savePrefs(); renderProducts(); renderBundle(); renderCart(); renderWish(); if (state.activeProductId) openModal(state.activeProductId); });
+    document.querySelectorAll(".filter-pill:not(.rev-filter)").forEach((p) => p.addEventListener("click", () => {
+      state.filter = p.dataset.filter;
+      document.querySelectorAll(".filter-pill:not(.rev-filter)").forEach((x) => x.classList.toggle("active", x.dataset.filter === state.filter));
+      renderProducts();
+    }));
+    document.querySelectorAll(".rev-filter").forEach((p) => p.addEventListener("click", () => {
+      state.revFilter = p.dataset.revFilter;
+      document.querySelectorAll(".rev-filter").forEach((x) => x.classList.toggle("active", x.dataset.revFilter === state.revFilter));
+      renderReviews();
+    }));
+    document.getElementById("buyBundleBtn").addEventListener("click", () => handleCheckout("bundle"));
+    document.getElementById("addBundleBtn").addEventListener("click", () => addToCart("bundle"));
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("openWishBtn").addEventListener("click", openWish);
+    document.getElementById("closeWishBtn").addEventListener("click", closeWish);
+    document.getElementById("cartOverlay").addEventListener("click", () => { closeCart(); closeWish(); });
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") closeModal(); });
+    document.getElementById("modalBuyBtn").addEventListener("click", () => { if (state.activeProductId) handleCheckout(state.activeProductId); });
+    document.getElementById("modalAddBtn").addEventListener("click", () => { if (state.activeProductId) { addToCart(state.activeProductId); closeModal(); } });
+    document.getElementById("modalShareBtn").addEventListener("click", () => { if (state.activeProductId) shareProduct(state.activeProductId); });
+    document.getElementById("applyCodeBtn").addEventListener("click", () => {
+      const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+      if (!code) { state.activeCode = null; renderCart(); return; }
+      if (CFG.promoCodes && CFG.promoCodes[code]) {
+        state.activeCode = code; renderCart(); showToast(state.lang === "en" ? "Code applied!" : "¡Código aplicado!");
+      } else {
+        state.activeCode = null; renderCart(); showToast(state.lang === "en" ? "Code not active yet." : "Código inválido o inactivo.");
+      }
+    });
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => {
+      if (state.cart.length === 0) return showToast(state.lang === "en" ? "Add a product first." : "Agrega al menos un producto.");
+      if (state.cart.includes("bundle")) handleCheckout("bundle");
+      else if (state.cart.length === 1) handleCheckout(state.cart[0]);
+      else showToast(state.lang === "en" ? "Switch to the 3-in-1 Bundle for a single checkout." : "Usa el Bundle 3 en 1 para pagar todo junto.");
+    });
+    document.getElementById("toggleReviewFormBtn").addEventListener("click", () => {
+      const w = document.getElementById("reviewFormWrap");
+      w.style.display = w.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("cancelReviewBtn").addEventListener("click", () => document.getElementById("reviewFormWrap").style.display = "none");
+    document.querySelectorAll(".star-pick-btn").forEach((b) => b.addEventListener("click", () => {
+      state.revRating = Number(b.dataset.star);
+      document.querySelectorAll(".star-pick-btn").forEach((x) => x.classList.toggle("active", Number(x.dataset.star) <= state.revRating));
+    }));
+    document.getElementById("reviewForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("revName").value.trim();
+      const productId = document.getElementById("revProduct").value;
+      const code = document.getElementById("revOrderCode").value.trim();
+      const comment = document.getElementById("revComment").value.trim();
+      if (!name || code.length < 6 || comment.length < 12) return showToast("Completa todos los campos.");
+      state.reviews.unshift({ id: "r_" + Date.now(), name, productId, rating: state.revRating, comment, date: new Date().toLocaleDateString("es-CO", { year: "numeric", month: "short", day: "numeric" }) });
+      saveReviews(); renderReviews(); renderProducts();
+      e.target.reset(); document.getElementById("reviewFormWrap").style.display = "none";
+      showToast(state.lang === "en" ? "Thank you for your review!" : "¡Gracias por tu reseña!");
+    });
+    document.getElementById("botToggleBtn").addEventListener("click", () => document.getElementById("botPanel").classList.toggle("open"));
+    document.getElementById("botCloseBtn").addEventListener("click", () => document.getElementById("botPanel").classList.remove("open"));
+    document.getElementById("botForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("botInput");
+      sendBot(inp.value); inp.value = "";
+    });
+    document.querySelectorAll("[data-page]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); openSubpageView(el.dataset.page); }));
+    document.querySelectorAll("[data-open-admin]").forEach((el) => el.addEventListener("click", () => showToast("El panel Admin completo está en admin.html dentro de codice_studio_v2_site.zip.")));
+    document.getElementById("backHomeBtn").addEventListener("click", () => {
+      document.getElementById("pageView").classList.remove("active");
+      document.getElementById("homeView").classList.remove("hidden");
+    });
+    document.querySelectorAll("[data-go-home]").forEach((el) => el.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("pageView").classList.remove("active");
+      document.getElementById("homeView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+    document.querySelectorAll("[data-anchor]").forEach((el) => el.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("pageView").classList.remove("active");
+      document.getElementById("homeView").classList.remove("hidden");
+      const tgt = document.getElementById(el.dataset.anchor);
+      if (tgt) tgt.scrollIntoView({ behavior: "smooth" });
+    }));
+
+    // Arranque
+    hydrateStaticImages();
+    applyI18n();
+    const urlP = new URLSearchParams(window.location.search).get("producto");
+    if (urlP && CFG.products.some((x) => x.id === urlP)) setTimeout(() => openModal(urlP), 200);
+  </script>
+</body>
+</html>

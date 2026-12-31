@@ -1,0 +1,170 @@
+{
+  "studio": {
+    "brand": "Códice Studio",
+    "creatorName": "[Añade tu nombre o alias]",
+    "location": "Colombia",
+    "email": "soporte@codicestudio.com",
+    "instagram": "@codicestudio",
+    "responseTime": {
+      "es": "1 a 2 días hábiles",
+      "en": "1–2 business days"
+    },
+    "lastUpdated": {
+      "es": "30 de diciembre de 2026",
+      "en": "December 30, 2026"
+    },
+    "siteUrl": "https://codicestudio.netlify.app"
+  },
+  "checkoutLinks": {
+    "libro": "",
+    "plantilla": "",
+    "cuaderno": "",
+    "bundle": ""
+  },
+  "promo": {
+    "enabled": false,
+    "labelEs": "Descuento especial de temporada",
+    "labelEn": "Special seasonal discount",
+    "percent": 0,
+    "startDate": "",
+    "endDate": ""
+  },
+  "promoCodes": {},
+  "products": [
+    {
+      "id": "libro",
+      "category": "ebook",
+      "format": "PDF",
+      "salesCount": 0,
+      "version": "1.0",
+      "containBook": true,
+      "imageKey": "libro",
+      "prices": {
+        "COP": 35000,
+        "USD": 9,
+        "MXN": 175,
+        "EUR": 8
+      },
+      "es": {
+        "categoryLabel": "Ebook / Guía práctica",
+        "title": "Finanzas desde Cero",
+        "shortDesc": "Presupuesto, ahorro y control de deudas explicado con claridad, calma y un plan realista.",
+        "fullDesc": "Una guía directa pensada para empezar a ordenar tu dinero sin tecnicismos ni fórmulas abrumadoras. Incluye ejemplos cotidianos y una hoja de ruta aplicable desde tu próximo ingreso.",
+        "features": [
+          "Cómo entender tus ingresos y gastos sin fórmulas complicadas",
+          "Plan paso a paso para armar tu primer presupuesto real",
+          "Estrategias claras de ahorro y control de deudas",
+          "Formato PDF listo para leer en celular, tablet o computador"
+        ]
+      },
+      "en": {
+        "categoryLabel": "Ebook / Practical Guide",
+        "title": "Personal Finance from Zero",
+        "shortDesc": "Budgeting, saving, and debt control explained with clarity, calm, and a realistic plan.",
+        "fullDesc": "A straightforward guide built to organize your money without jargon or overwhelming spreadsheets. Includes everyday examples and a step-by-step plan ready for your next paycheck.",
+        "features": [
+          "Understand income and expenses without complicated formulas",
+          "Step-by-step plan to build your first realistic budget",
+          "Clear saving and debt-control strategies",
+          "PDF ready for phone, tablet, or desktop reading"
+        ]
+      }
+    },
+    {
+      "id": "plantilla",
+      "category": "plantilla",
+      "format": "XLSX / Sheets",
+      "salesCount": 0,
+      "version": "1.0",
+      "containBook": false,
+      "imageKey": "plantilla",
+      "prices": {
+        "COP": 45000,
+        "USD": 12,
+        "MXN": 230,
+        "EUR": 11
+      },
+      "es": {
+        "categoryLabel": "Plantilla automática",
+        "title": "Control Total de Finanzas",
+        "shortDesc": "Hoja de cálculo con tablero resumen, regla 50/30/20, fondo de emergencia y plan de deudas.",
+        "fullDesc": "Sistema automatizado en 4 pestañas para ver en segundos a dónde se va tu dinero. Diseñado para registrar gastos en segundos con listas desplegables y gráficos claros.",
+        "features": [
+          "4 pestañas: Resumen, Movimientos, Fondo y Metas, y Plan Deudas",
+          "Fórmulas automáticas y gráfico de Meta Ideal vs Real (50/30/20)",
+          "Listas desplegables para registrar cada gasto en segundos",
+          "Compatible con Microsoft Excel y Google Sheets gratis"
+        ]
+      },
+      "en": {
+        "categoryLabel": "Automated Template",
+        "title": "Total Finance Control",
+        "shortDesc": "Spreadsheet with summary dashboard, 50/30/20 rule, emergency fund, and debt plan.",
+        "fullDesc": "An automated 4-tab system that shows where your money goes in seconds. Built for fast expense logging with dropdown categories and clean comparison charts.",
+        "features": [
+          "4 tabs: Summary, Transactions, Fund & Goals, and Debt Plan",
+          "Automatic formulas and Ideal vs Actual 50/30/20 chart",
+          "Dropdown menus for quick daily tracking",
+          "Compatible with Microsoft Excel and free Google Sheets"
+        ]
+      }
+    },
+    {
+      "id": "cuaderno",
+      "category": "imprimible",
+      "format": "PDF · 10 págs.",
+      "salesCount": 0,
+      "version": "1.0",
+      "containBook": false,
+      "imageKey": "cuaderno",
+      "prices": {
+        "COP": 29000,
+        "USD": 7,
+        "MXN": 140,
+        "EUR": 7
+      },
+      "es": {
+        "categoryLabel": "Cuaderno imprimible",
+        "title": "Reto 30 Días + Checklists",
+        "shortDesc": "Cuaderno de trabajo A4 de 10 páginas sin marcas de agua internas para llevar el reto en papel.",
+        "fullDesc": "Diez páginas limpias listas para imprimir en casa o anotar en tablet. Diseñado para bajar el ruido mental, auditar suscripciones y construir el hábito financiero día a día.",
+        "features": [
+          "Diagnóstico rápido, calendario de fijos y regla 50/30/20",
+          "Checklist guiado de 30 días dividido en 4 semanas",
+          "Tracker de gastos hormiga y auditoría de suscripciones",
+          "Mapa visual del fondo de emergencia (5% a 100%) y cierre mensual"
+        ]
+      },
+      "en": {
+        "categoryLabel": "Printable Workbook",
+        "title": "30-Day Challenge + Checklists",
+        "shortDesc": "10-page A4 workbook with clean internal pages designed to run the challenge on paper.",
+        "fullDesc": "Ten crisp pages ready to print at home or annotate on a tablet. Built to reduce mental clutter, audit subscriptions, and build consistent financial habits.",
+        "features": [
+          "Quick diagnosis, fixed-bills calendar, and 50/30/20 split",
+          "Guided 30-day checklist broken into 4 weeks",
+          "Small-leak expense tracker and subscription audit",
+          "Visual emergency fund map (5%–100%) and monthly review"
+        ]
+      }
+    }
+  ],
+  "bundle": {
+    "id": "bundle",
+    "format": "Pack 3 en 1",
+    "salesCount": 0,
+    "imageKey": "plantilla",
+    "prices": {
+      "COP": 69000,
+      "USD": 18,
+      "MXN": 350,
+      "EUR": 17
+    },
+    "oldPrices": {
+      "COP": 109000,
+      "USD": 28,
+      "MXN": 545,
+      "EUR": 26
+    }
+  }
+}
